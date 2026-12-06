@@ -298,6 +298,19 @@ export const WAF_COMMON_OPTIONS: WafRuleSetting[] = [
 				'Where the rule runs in the evaluation order, from -100000 to 100000. Lower numbers run first, and the first matching enabled rule decides what happens to a request.',
 		},
 	},
+	{
+		key: 'schedule',
+		property: {
+			displayName: 'Schedule',
+			name: 'wafSchedule',
+			type: 'json',
+			default: '{}',
+			placeholder:
+				'e.g. {"mode": "weekly", "days": [5, 6], "startTime": "22:00", "endTime": "06:00", "timezone": "Asia/Kolkata"}',
+			description:
+				'When the rule is active, as a JSON object with mode, days, interval, anchor, startTime and endTime (HH:MM), and an optional IANA timezone (UTC by default). Leave this field out for a rule that is always active; on update, leave it out to keep the current schedule, or set it to {} to remove it.',
+		},
+	},
 ];
 
 /** Settings create asks for on the node's face, which update takes as optional fields. */

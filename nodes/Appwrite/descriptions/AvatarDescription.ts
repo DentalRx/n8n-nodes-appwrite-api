@@ -583,6 +583,11 @@ export const avatarFields: INodeProperties[] = [
 				name: 'output',
 				type: 'options',
 				options: [
+					{
+						name: 'Auto',
+						value: 'auto',
+						description: 'AVIF or WebP, as the node accepts both; Appwrite falls back to PNG',
+					},
 					{ name: 'AVIF', value: 'avif' },
 					{ name: 'GIF', value: 'gif' },
 					{ name: 'HEIC', value: 'heic' },

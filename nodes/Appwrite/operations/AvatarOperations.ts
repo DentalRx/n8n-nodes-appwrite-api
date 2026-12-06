@@ -3,9 +3,11 @@ import { NodeOperationError } from 'n8n-workflow';
 import { createHash } from 'node:crypto';
 
 import {
+	AUTO_IMAGE_ACCEPT,
 	getCollectionParameter,
 	getOptionalResourceId,
 	getStringParameter,
+	imageFormatOf,
 	lookupEnum,
 	parseJsonParameter,
 	stripHexHash,
@@ -58,8 +60,12 @@ const PHOTO_FORMATS: Record<string, string> = {
 	webp: 'image/webp',
 };
 
-/** The MIME type of each format a screenshot can be returned in. */
+/**
+ * The MIME type of each format a screenshot can be returned in. With `auto`,
+ * Appwrite picks AVIF or WebP and falls back to PNG.
+ */
 const SCREENSHOT_FORMATS: Record<string, string> = {
+	auto: 'image/png',
 	avif: 'image/avif',
 	gif: 'image/gif',
 	heic: 'image/heic',
@@ -116,8 +122,8 @@ export async function executeAvatarOperation(
 		];
 	};
 
-	const getImage = async (path: string, qs: IDataObject): Promise<Buffer> =>
-		await appwriteApiRequestBinary.call(this, 'GET', path, { qs }, i);
+	const getImage = async (path: string, qs: IDataObject, headers?: IDataObject): Promise<Buffer> =>
+		await appwriteApiRequestBinary.call(this, 'GET', path, { qs, headers }, i);
 
 	if (operation === 'getBrowser' || operation === 'getCreditCard') {
 		const isBrowser = operation === 'getBrowser';
@@ -270,29 +276,40 @@ export async function executeAvatarOperation(
 		const output = options.output || 'png';
 		const mimeType = lookupEnum(this, SCREENSHOT_FORMATS, output, 'output format', i);
 		const permissions = options.browserPermissions ?? [];
-		const content = await getImage('/avatars/screenshots', {
-			url,
-			headers: Object.keys(headers).length > 0 ? headers : undefined,
-			viewportWidth: options.viewportWidth,
-			viewportHeight: options.viewportHeight,
-			scale: options.scale,
-			theme: options.theme,
-			userAgent: options.userAgent || undefined,
-			fullpage: options.fullpage,
-			locale: options.locale || undefined,
-			timezone: options.timezone || undefined,
-			latitude: options.latitude,
-			longitude: options.longitude,
-			accuracy: options.accuracy,
-			touch: options.touch,
-			permissions: permissions.length > 0 ? permissions : undefined,
-			sleep: options.sleep,
-			width: options.width,
-			height: options.height,
-			quality: options.quality,
-			output: options.output,
-		});
-		return await toBinaryItem(content, `screenshot.${output}`, { url, ...options }, mimeType);
+		const content = await getImage(
+			'/avatars/screenshots',
+			{
+				url,
+				headers: Object.keys(headers).length > 0 ? headers : undefined,
+				viewportWidth: options.viewportWidth,
+				viewportHeight: options.viewportHeight,
+				scale: options.scale,
+				theme: options.theme,
+				userAgent: options.userAgent || undefined,
+				fullpage: options.fullpage,
+				locale: options.locale || undefined,
+				timezone: options.timezone || undefined,
+				latitude: options.latitude,
+				longitude: options.longitude,
+				accuracy: options.accuracy,
+				touch: options.touch,
+				permissions: permissions.length > 0 ? permissions : undefined,
+				sleep: options.sleep,
+				width: options.width,
+				height: options.height,
+				quality: options.quality,
+				output: options.output,
+			},
+			output === 'auto' ? { accept: AUTO_IMAGE_ACCEPT } : undefined,
+		);
+		// With auto, the format is whichever Appwrite chose.
+		const served = output === 'auto' ? imageFormatOf(content) : undefined;
+		return await toBinaryItem(
+			content,
+			`screenshot.${served?.extension ?? (output === 'auto' ? 'png' : output)}`,
+			{ url, ...options },
+			served?.mimeType ?? mimeType,
+		);
 	}
 
 	throw new NodeOperationError(this.getNode(), `Unknown avatar operation "${operation}"`, {

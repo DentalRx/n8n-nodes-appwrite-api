@@ -1,7 +1,8 @@
-import type { IDataObject } from 'n8n-workflow';
+import type { IDataObject, INodeParameters } from 'n8n-workflow';
 import { NodeOperationError } from 'n8n-workflow';
 import { describe, expect, it } from 'vitest';
 
+import { AUTO_IMAGE_ACCEPT } from '../nodes/Appwrite/GenericFunctions';
 import { BASE_URL, createExecuteContext, node } from './helpers/mock-context';
 
 /** SHA-256 of "name@email.com", the form Appwrite expects instead of the address. */
@@ -86,6 +87,45 @@ describe('Avatar › Get Screenshot', () => {
 		expect(output[0].binary?.data.mimeType).toBe('image/jpeg');
 	});
 
+	it('lets Appwrite choose AVIF or WebP with auto, naming the file after what it served', async () => {
+		const { context, requests } = createExecuteContext({
+			parameters: {
+				resource: 'avatar',
+				operation: 'getScreenshot',
+				url: 'https://example.com',
+				options: { output: 'auto' },
+			},
+			respond: () => Buffer.from('RIFF\x24\x00\x00\x00WEBPVP8 ', 'latin1'),
+		});
+		const [output] = await node.execute.call(context);
+
+		expect(requests[0].qs).toEqual({ url: 'https://example.com', output: 'auto' });
+		expect(requests[0].headers).toMatchObject({ accept: AUTO_IMAGE_ACCEPT });
+		expect(output[0].binary?.data.fileName).toBe('screenshot.webp');
+		expect(output[0].binary?.data.mimeType).toBe('image/webp');
+	});
+
+	it('falls back to PNG, as Appwrite does, when auto returns a format it cannot tell', async () => {
+		const { output } = await run({
+			operation: 'getScreenshot',
+			url: 'https://example.com',
+			options: { output: 'auto' },
+		});
+
+		expect(output[0].binary?.data.fileName).toBe('screenshot.png');
+		expect(output[0].binary?.data.mimeType).toBe('image/png');
+	});
+
+	it('sends no Accept header of its own for a fixed format', async () => {
+		const { requests } = await run({
+			operation: 'getScreenshot',
+			url: 'https://example.com',
+			options: { output: 'webp' },
+		});
+
+		expect(requests[0].headers).not.toHaveProperty('accept');
+	});
+
 	it('omits empty headers and permissions', async () => {
 		const { requests } = await run({
 			operation: 'getScreenshot',
@@ -94,5 +134,54 @@ describe('Avatar › Get Screenshot', () => {
 		});
 
 		expect(requests[0].qs).toEqual({ url: 'https://example.com' });
+	});
+});
+
+describe('File › Get Preview', () => {
+	const preview = async (options: INodeParameters, content: Buffer) => {
+		const { context, requests } = createExecuteContext({
+			parameters: {
+				resource: 'file',
+				operation: 'getPreview',
+				bucketId: { __rl: true, mode: 'id', value: 'b1' },
+				fileId: { __rl: true, mode: 'id', value: 'f1' },
+				options,
+			},
+			respond: (request) =>
+				request.url.endsWith('/preview')
+					? content
+					: { $id: 'f1', name: 'photo.jpg', mimeType: 'image/jpeg' },
+		});
+		const [output] = await node.execute.call(context);
+		return { output, requests };
+	};
+
+	it('lets Appwrite choose AVIF or WebP with auto, naming the file after what it served', async () => {
+		const avif = Buffer.concat([
+			Buffer.from('0000001c', 'hex'),
+			Buffer.from('ftypavif\0\0\0\0avifmif1miaf', 'latin1'),
+		]);
+		const { output, requests } = await preview({ output: 'auto', width: 100 }, avif);
+
+		expect(requests[0].url).toBe(`${BASE_URL}/storage/buckets/b1/files/f1/preview`);
+		expect(requests[0].qs).toEqual({ width: 100, output: 'auto' });
+		expect(requests[0].headers).toMatchObject({ accept: AUTO_IMAGE_ACCEPT });
+		expect(output[0].binary?.data.fileName).toBe('photo.avif');
+		expect(output[0].binary?.data.mimeType).toBe('image/avif');
+	});
+
+	it("keeps the file's own name and type when auto served its original format", async () => {
+		const { output } = await preview({ output: 'auto' }, Buffer.from('ffd8ffe0', 'hex'));
+
+		expect(output[0].binary?.data.fileName).toBe('photo.jpg');
+		expect(output[0].binary?.data.mimeType).toBe('image/jpeg');
+	});
+
+	it('names the file after a fixed format without asking for another', async () => {
+		const { output, requests } = await preview({ output: 'png' }, Buffer.from('image-bytes'));
+
+		expect(requests[0].headers).not.toHaveProperty('accept');
+		expect(output[0].binary?.data.fileName).toBe('photo.png');
+		expect(output[0].binary?.data.mimeType).toBe('image/png');
 	});
 });

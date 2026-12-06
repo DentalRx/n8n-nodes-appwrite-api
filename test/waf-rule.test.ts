@@ -47,6 +47,15 @@ function collectionFor(name: string, operation: string, action: string): INodePr
 	return property;
 }
 
+/** A schedule as Appwrite's rule model documents it: weekend nights in one time zone. */
+const WEEKEND_NIGHTS = {
+	mode: 'weekly',
+	days: [5, 6],
+	startTime: '22:00',
+	endTime: '06:00',
+	timezone: 'Asia/Kolkata',
+};
+
 /** A value for every field of a collection, the way a user who adds all of them would fill it. */
 function fillCollection(collection: INodeProperties): INodeParameters {
 	const values: INodeParameters = {};
@@ -67,6 +76,8 @@ function fillCollection(collection: INodeProperties): INodeParameters {
 			values[option.name] = 5;
 		} else if (option.type === 'boolean') {
 			values[option.name] = false;
+		} else if (option.type === 'json') {
+			values[option.name] = JSON.stringify(WEEKEND_NIGHTS);
 		} else {
 			values[option.name] = `${option.name}-value`;
 		}
@@ -326,6 +337,84 @@ describe('Firewall Rule', () => {
 				updateFields: { wafPriority: 5, wafConditionsUi: {} },
 			});
 			expect(body).toEqual({ priority: 5 });
+		});
+	});
+
+	describe('schedule', () => {
+		it('is sent as the JSON object entered, on create', async () => {
+			const { body } = await run({
+				operation: 'create',
+				wafRuleType: 'deny',
+				name: 'Deny at night',
+				options: { wafSchedule: JSON.stringify(WEEKEND_NIGHTS) },
+			});
+			expect(body.schedule).toEqual(WEEKEND_NIGHTS);
+		});
+
+		it('takes an object an expression resolved to', async () => {
+			const { body } = await run({
+				operation: 'create',
+				wafRuleType: 'challenge',
+				name: 'Challenge at night',
+				options: { wafSchedule: WEEKEND_NIGHTS },
+			});
+			expect(body.schedule).toEqual(WEEKEND_NIGHTS);
+		});
+
+		it('is left out when not added, so the rule is always active', async () => {
+			const { body } = await run({ operation: 'create', wafRuleType: 'deny', name: 'Deny' });
+			expect(body).not.toHaveProperty('schedule');
+		});
+
+		it('is left out of an update that does not change it, keeping the current one', async () => {
+			const { body } = await run({
+				operation: 'update',
+				wafRuleType: 'rateLimit',
+				wafRuleId: ruleLocator,
+				updateFields: { name: 'Renamed' },
+			});
+			expect(body).toEqual({ name: 'Renamed' });
+		});
+
+		it('is removed by an update that sets it to {}', async () => {
+			const { requests, body } = await run({
+				operation: 'update',
+				wafRuleType: 'redirect',
+				wafRuleId: ruleLocator,
+				updateFields: { wafSchedule: '{}' },
+			});
+			expect(requests[0].url).toBe(`${BASE_URL}/waf/rules/redirect/rule1`);
+			expect(body).toEqual({ schedule: {} });
+		});
+
+		it('stops the item before any request when it is not a JSON object', async () => {
+			for (const wafSchedule of ['{"mode": "weekly"', '[5, 6]']) {
+				const { context, requests } = createExecuteContext({
+					parameters: {
+						resource: 'wafRule',
+						operation: 'create',
+						wafRuleType: 'deny',
+						name: 'Deny',
+						options: { wafSchedule },
+					},
+				});
+				await expect(node.execute.call(context)).rejects.toThrow(NodeOperationError);
+				expect(requests).toHaveLength(0);
+			}
+		});
+
+		it('is offered on create and update for every action', () => {
+			for (const action of Object.keys(ACTIONS)) {
+				for (const [name, operation] of [
+					['options', 'create'],
+					['updateFields', 'update'],
+				]) {
+					const offered = (collectionFor(name, operation, action).options as INodeProperties[]).map(
+						(option) => option.name,
+					);
+					expect(offered).toContain('wafSchedule');
+				}
+			}
 		});
 	});
 

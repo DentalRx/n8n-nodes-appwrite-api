@@ -389,6 +389,7 @@ export const OAUTH2_PROVIDERS: OAuth2Provider[] = [
 			enabled('Microsoft'),
 		],
 	},
+	standard('naver', 'Naver'),
 	standard(
 		'notion',
 		'Notion',
@@ -502,8 +503,11 @@ export const OAUTH2_PROVIDERS: OAuth2Provider[] = [
 		['oauth2ClientSecret', 'OAuth2 Client Secret'],
 	),
 	standard('twitch', 'Twitch'),
+	standard('vipps', 'Vipps MobilePay'),
+	standard('vippsSandbox', 'Vipps MobilePay Sandbox'),
 	standard('webflow', 'Webflow'),
 	standard('wordpress', 'WordPress'),
+	standard('workos', 'WorkOS'),
 	standard('x', 'X', ['customerKey', 'Customer Key'], ['secretKey', 'Secret Key']),
 	standard(
 		'yahoo',

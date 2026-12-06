@@ -97,6 +97,12 @@ function denyList(what: string): ProjectPolicyField {
 const EMAIL_CHANGE = 'when users sign up or change their email';
 
 export const PROJECT_POLICIES: ProjectPolicy[] = [
+	onOff(
+		'account-devices',
+		'Account Devices',
+		'Let one browser stay signed in to several accounts and switch between them',
+		'Whether a browser can create an account device that holds several sessions and switch between them. When off, no new account devices can be created, so each browser is limited to one active session.',
+	),
 	{
 		value: 'password-pwned',
 		name: 'Breached Passwords',

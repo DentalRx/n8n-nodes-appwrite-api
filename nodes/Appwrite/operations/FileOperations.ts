@@ -2,12 +2,14 @@ import type { IDataObject, IExecuteFunctions, INodeExecutionData } from 'n8n-wor
 import { NodeOperationError } from 'n8n-workflow';
 
 import {
+	AUTO_IMAGE_ACCEPT,
 	buildQueries,
 	fetchAllPages,
 	getCollectionParameter,
 	getPermissions,
 	getResourceId,
 	getStringParameter,
+	imageFormatOf,
 	simplifyItems,
 	stripHexHash,
 	toItems,
@@ -30,7 +32,7 @@ const IMAGE_GRAVITIES = new Set([
 ]);
 
 /** Output formats Appwrite can convert a preview to. The UI stores the wire value directly. */
-const IMAGE_FORMATS = new Set(['avif', 'gif', 'heic', 'jpeg', 'jpg', 'png', 'webp']);
+const IMAGE_FORMATS = new Set(['auto', 'avif', 'gif', 'heic', 'jpeg', 'jpg', 'png', 'webp']);
 
 /** The file-model fields most workflows read, for the Simplify toggle. */
 const SIMPLIFY_FIELDS = [
@@ -258,10 +260,16 @@ export async function executeFileOperation(
 					output,
 					token: options.token === '' ? undefined : options.token,
 				},
+				...(output === 'auto' ? { headers: { accept: AUTO_IMAGE_ACCEPT } } : {}),
 			},
 			i,
 		);
 
+		if (output === 'auto') {
+			// Appwrite chose the format: AVIF or WebP, or else the file's own.
+			const served = imageFormatOf(content);
+			return await toBinaryItem(content, fileId, served?.mimeType, served?.extension);
+		}
 		const mimeType = output ? `image/${output === 'jpg' ? 'jpeg' : output}` : undefined;
 		return await toBinaryItem(content, fileId, mimeType, output);
 	}
