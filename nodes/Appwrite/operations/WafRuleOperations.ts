@@ -14,6 +14,7 @@ import {
 	getCollectionParameter,
 	getResourceId,
 	getStringParameter,
+	parseJsonParameter,
 	simplifyItems,
 	toItems,
 	withLimit,
@@ -33,6 +34,7 @@ const SIMPLIFY_FIELDS = [
 	'resourceId',
 	'conditions',
 	'config',
+	'schedule',
 ];
 
 /** Attributes that compare one named header or query parameter, sent as `<attribute>.<name>`. */
@@ -92,10 +94,24 @@ function buildWafConditions(
 	});
 }
 
-/** Copy the settings present in a collection onto a request body, under their body keys. */
-function applySettings(body: IDataObject, values: IDataObject, settings: WafRuleSetting[]): void {
+/**
+ * Copy the settings present in a collection onto a request body, under their
+ * body keys. JSON settings (the schedule) are sent as the object they hold.
+ */
+function applySettings(
+	this: IExecuteFunctions,
+	body: IDataObject,
+	values: IDataObject,
+	settings: WafRuleSetting[],
+	itemIndex: number,
+): void {
 	for (const { key, property } of settings) {
-		if (values[property.name] !== undefined) body[key] = values[property.name];
+		const value = values[property.name];
+		if (value === undefined) continue;
+		body[key] =
+			property.type === 'json'
+				? parseJsonParameter.call(this, value, property.displayName, itemIndex)
+				: value;
 	}
 }
 
@@ -149,10 +165,13 @@ export async function executeWafRuleOperation(
 					? getStringParameter.call(this, property.name, i)
 					: (this.getNodeParameter(property.name, i) as IDataObject[string]);
 		}
-		applySettings(body, getCollectionParameter.call(this, 'options', i), [
-			...WAF_COMMON_OPTIONS,
-			...type.createOptions,
-		]);
+		applySettings.call(
+			this,
+			body,
+			getCollectionParameter.call(this, 'options', i),
+			[...WAF_COMMON_OPTIONS, ...type.createOptions],
+			i,
+		);
 
 		const response = await appwriteApiRequest.call(
 			this,
@@ -228,11 +247,13 @@ export async function executeWafRuleOperation(
 				i,
 			),
 		};
-		applySettings(body, fields, [
-			...WAF_COMMON_OPTIONS,
-			...WAF_COMMON_UPDATE_FIELDS,
-			...type.updateFields,
-		]);
+		applySettings.call(
+			this,
+			body,
+			fields,
+			[...WAF_COMMON_OPTIONS, ...WAF_COMMON_UPDATE_FIELDS, ...type.updateFields],
+			i,
+		);
 
 		const response = await appwriteApiRequest.call(this, 'PATCH', path, { body }, i);
 		return toItems(response, i);

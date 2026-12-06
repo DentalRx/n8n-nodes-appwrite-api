@@ -1,6 +1,6 @@
 {
 	"source": "https://github.com/appwrite/specs",
-	"version": "2.7.0",
+	"version": "2.7.2",
 	"operations": {
 		"DELETE /account/consents/{consentId}": {
 			"id": "accountDeleteConsent",
@@ -22,6 +22,18 @@
 			"variants": [
 				{
 					"name": "accountDeleteConsentToken",
+					"required": []
+				}
+			]
+		},
+		"DELETE /account/devices/{deviceId}": {
+			"id": "accountDeleteDevice",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "accountDeleteDevice",
 					"required": []
 				}
 			]
@@ -793,6 +805,18 @@
 				}
 			]
 		},
+		"DELETE /project/passwords": {
+			"id": "projectDeletePasswords",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "projectDeletePasswords",
+					"required": []
+				}
+			]
+		},
 		"DELETE /project/platforms/{platformId}": {
 			"id": "projectDeletePlatform",
 			"query": {},
@@ -1329,6 +1353,18 @@
 				}
 			]
 		},
+		"GET /account/devices/{deviceId}": {
+			"id": "accountGetDevice",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "accountGetDevice",
+					"required": []
+				}
+			]
+		},
 		"GET /account/identities": {
 			"id": "accountListIdentities",
 			"query": {
@@ -1589,6 +1625,7 @@
 					"trafficType",
 					"botName",
 					"botCategory",
+					"userId",
 					"eventName",
 					"props"
 				],
@@ -2352,7 +2389,8 @@
 					"webp",
 					"heic",
 					"avif",
-					"gif"
+					"gif",
+					"auto"
 				]
 			},
 			"body": {},
@@ -5120,7 +5158,8 @@
 					"webp",
 					"heic",
 					"avif",
-					"gif"
+					"gif",
+					"auto"
 				],
 				"token": null
 			},
@@ -5946,6 +5985,24 @@
 				}
 			]
 		},
+		"PATCH /account/devices/{deviceId}/session": {
+			"id": "accountUpdateDeviceSession",
+			"query": {},
+			"body": {
+				"sessionId": null
+			},
+			"bodyTypes": {
+				"sessionId": "string"
+			},
+			"variants": [
+				{
+					"name": "accountUpdateDeviceSession",
+					"required": [
+						"sessionId"
+					]
+				}
+			]
+		},
 		"PATCH /account/email": {
 			"id": "accountUpdateEmail",
 			"query": {},
@@ -6120,6 +6177,24 @@
 				}
 			]
 		},
+		"PATCH /alerts/{alertId}": {
+			"id": "alertsUpdate",
+			"query": {},
+			"body": {
+				"acknowledged": null
+			},
+			"bodyTypes": {
+				"acknowledged": "boolean"
+			},
+			"variants": [
+				{
+					"name": "alertsUpdate",
+					"required": [
+						"acknowledged"
+					]
+				}
+			]
+		},
 		"PATCH /analytics/properties/{propertyId}": {
 			"id": "analyticsUpdateProperty",
 			"query": {},
@@ -6127,13 +6202,21 @@
 				"name": null,
 				"domain": null,
 				"enabled": null,
-				"allowedOrigins": null
+				"allowedOrigins": null,
+				"identifyUsers": null,
+				"type": [
+					"web",
+					"mobile",
+					"agent"
+				]
 			},
 			"bodyTypes": {
 				"name": "string?",
 				"domain": "string?",
 				"enabled": "boolean?",
-				"allowedOrigins": "array?"
+				"allowedOrigins": "array?",
+				"identifyUsers": "boolean?",
+				"type": "string?"
 			},
 			"variants": [
 				{
@@ -7962,6 +8045,56 @@
 				}
 			]
 		},
+		"PATCH /project/ldap": {
+			"id": "projectUpdateLDAP",
+			"query": {},
+			"body": {
+				"enabled": null,
+				"hosts": null,
+				"port": null,
+				"encryption": [
+					"none",
+					"ldaps",
+					"starttls"
+				],
+				"verification": null,
+				"certificate": null,
+				"timeout": null,
+				"baseDn": null,
+				"bindDn": null,
+				"bindPassword": null,
+				"userFilter": null,
+				"requiredGroupDn": null,
+				"idAttribute": null,
+				"emailAttribute": null,
+				"nameAttribute": null,
+				"phoneAttribute": null
+			},
+			"bodyTypes": {
+				"enabled": "boolean?",
+				"hosts": "array?",
+				"port": "integer?",
+				"encryption": "string?",
+				"verification": "boolean?",
+				"certificate": "string?",
+				"timeout": "integer?",
+				"baseDn": "string?",
+				"bindDn": "string?",
+				"bindPassword": "string?",
+				"userFilter": "string?",
+				"requiredGroupDn": "string?",
+				"idAttribute": "string?",
+				"emailAttribute": "string?",
+				"nameAttribute": "string?",
+				"phoneAttribute": "string?"
+			},
+			"variants": [
+				{
+					"name": "projectUpdateLDAP",
+					"required": []
+				}
+			]
+		},
 		"PATCH /project/oauth2/amazon": {
 			"id": "projectUpdateOAuth2Amazon",
 			"query": {},
@@ -8563,6 +8696,26 @@
 				}
 			]
 		},
+		"PATCH /project/oauth2/naver": {
+			"id": "projectUpdateOAuth2Naver",
+			"query": {},
+			"body": {
+				"clientId": null,
+				"clientSecret": null,
+				"enabled": null
+			},
+			"bodyTypes": {
+				"clientId": "string?",
+				"clientSecret": "string?",
+				"enabled": "boolean?"
+			},
+			"variants": [
+				{
+					"name": "projectUpdateOAuth2Naver",
+					"required": []
+				}
+			]
+		},
 		"PATCH /project/oauth2/notion": {
 			"id": "projectUpdateOAuth2Notion",
 			"query": {},
@@ -8895,6 +9048,46 @@
 				}
 			]
 		},
+		"PATCH /project/oauth2/vipps": {
+			"id": "projectUpdateOAuth2Vipps",
+			"query": {},
+			"body": {
+				"clientId": null,
+				"clientSecret": null,
+				"enabled": null
+			},
+			"bodyTypes": {
+				"clientId": "string?",
+				"clientSecret": "string?",
+				"enabled": "boolean?"
+			},
+			"variants": [
+				{
+					"name": "projectUpdateOAuth2Vipps",
+					"required": []
+				}
+			]
+		},
+		"PATCH /project/oauth2/vippsSandbox": {
+			"id": "projectUpdateOAuth2VippsSandbox",
+			"query": {},
+			"body": {
+				"clientId": null,
+				"clientSecret": null,
+				"enabled": null
+			},
+			"bodyTypes": {
+				"clientId": "string?",
+				"clientSecret": "string?",
+				"enabled": "boolean?"
+			},
+			"variants": [
+				{
+					"name": "projectUpdateOAuth2VippsSandbox",
+					"required": []
+				}
+			]
+		},
 		"PATCH /project/oauth2/webflow": {
 			"id": "projectUpdateOAuth2Webflow",
 			"query": {},
@@ -8931,6 +9124,26 @@
 			"variants": [
 				{
 					"name": "projectUpdateOAuth2WordPress",
+					"required": []
+				}
+			]
+		},
+		"PATCH /project/oauth2/workos": {
+			"id": "projectUpdateOAuth2WorkOS",
+			"query": {},
+			"body": {
+				"clientId": null,
+				"clientSecret": null,
+				"enabled": null
+			},
+			"bodyTypes": {
+				"clientId": "string?",
+				"clientSecret": "string?",
+				"enabled": "boolean?"
+			},
+			"variants": [
+				{
+					"name": "projectUpdateOAuth2WorkOS",
 					"required": []
 				}
 			]
@@ -9036,6 +9249,24 @@
 				{
 					"name": "projectUpdateOAuth2Zoom",
 					"required": []
+				}
+			]
+		},
+		"PATCH /project/policies/account-devices": {
+			"id": "projectUpdateAccountDevicesPolicy",
+			"query": {},
+			"body": {
+				"enabled": null
+			},
+			"bodyTypes": {
+				"enabled": "boolean"
+			},
+			"variants": [
+				{
+					"name": "projectUpdateAccountDevicesPolicy",
+					"required": [
+						"enabled"
+					]
 				}
 			]
 		},
@@ -9652,6 +9883,81 @@
 				}
 			]
 		},
+		"PATCH /proxy/rules/{ruleId}/function": {
+			"id": "proxyUpdateFunctionRule",
+			"query": {},
+			"body": {
+				"functionId": null,
+				"branch": null
+			},
+			"bodyTypes": {
+				"functionId": "string",
+				"branch": "string"
+			},
+			"variants": [
+				{
+					"name": "proxyUpdateFunctionRule",
+					"required": [
+						"functionId"
+					]
+				}
+			]
+		},
+		"PATCH /proxy/rules/{ruleId}/redirect": {
+			"id": "proxyUpdateRedirectRule",
+			"query": {},
+			"body": {
+				"url": null,
+				"statusCode": [
+					"301",
+					"302",
+					"307",
+					"308"
+				],
+				"resourceId": null,
+				"resourceType": [
+					"site",
+					"function"
+				]
+			},
+			"bodyTypes": {
+				"url": "string",
+				"statusCode": "string",
+				"resourceId": "string",
+				"resourceType": "string"
+			},
+			"variants": [
+				{
+					"name": "proxyUpdateRedirectRule",
+					"required": [
+						"resourceId",
+						"resourceType",
+						"statusCode",
+						"url"
+					]
+				}
+			]
+		},
+		"PATCH /proxy/rules/{ruleId}/site": {
+			"id": "proxyUpdateSiteRule",
+			"query": {},
+			"body": {
+				"siteId": null,
+				"branch": null
+			},
+			"bodyTypes": {
+				"siteId": "string",
+				"branch": "string"
+			},
+			"variants": [
+				{
+					"name": "proxyUpdateSiteRule",
+					"required": [
+						"siteId"
+					]
+				}
+			]
+		},
 		"PATCH /proxy/rules/{ruleId}/status": {
 			"id": "proxyUpdateRuleStatus",
 			"query": {},
@@ -9661,6 +9967,24 @@
 				{
 					"name": "proxyUpdateRuleStatus",
 					"required": []
+				}
+			]
+		},
+		"PATCH /sites/{siteId}/analytics": {
+			"id": "sitesUpdateAnalytics",
+			"query": {},
+			"body": {
+				"enabled": null
+			},
+			"bodyTypes": {
+				"enabled": "boolean"
+			},
+			"variants": [
+				{
+					"name": "sitesUpdateAnalytics",
+					"required": [
+						"enabled"
+					]
 				}
 			]
 		},
@@ -10622,7 +10946,8 @@
 				"description": null,
 				"priority": null,
 				"enabled": null,
-				"conditions": null
+				"conditions": null,
+				"schedule": null
 			},
 			"bodyTypes": {
 				"resourceType": "string?",
@@ -10631,7 +10956,8 @@
 				"description": "string?",
 				"priority": "integer?",
 				"enabled": "boolean?",
-				"conditions": "array?"
+				"conditions": "array?",
+				"schedule": "object?"
 			},
 			"variants": [
 				{
@@ -10653,7 +10979,8 @@
 				"enabled": null,
 				"conditions": null,
 				"difficulty": null,
-				"ttl": null
+				"ttl": null,
+				"schedule": null
 			},
 			"bodyTypes": {
 				"resourceType": "string?",
@@ -10665,7 +10992,8 @@
 				"enabled": "boolean?",
 				"conditions": "array?",
 				"difficulty": "integer?",
-				"ttl": "integer?"
+				"ttl": "integer?",
+				"schedule": "object?"
 			},
 			"variants": [
 				{
@@ -10684,7 +11012,8 @@
 				"description": null,
 				"priority": null,
 				"enabled": null,
-				"conditions": null
+				"conditions": null,
+				"schedule": null
 			},
 			"bodyTypes": {
 				"resourceType": "string?",
@@ -10693,7 +11022,8 @@
 				"description": "string?",
 				"priority": "integer?",
 				"enabled": "boolean?",
-				"conditions": "array?"
+				"conditions": "array?",
+				"schedule": "object?"
 			},
 			"variants": [
 				{
@@ -10716,7 +11046,8 @@
 				"maxBucketSize": null,
 				"priority": null,
 				"enabled": null,
-				"conditions": null
+				"conditions": null,
+				"schedule": null
 			},
 			"bodyTypes": {
 				"resourceType": "string?",
@@ -10729,7 +11060,8 @@
 				"maxBucketSize": "integer?",
 				"priority": "integer?",
 				"enabled": "boolean?",
-				"conditions": "array?"
+				"conditions": "array?",
+				"schedule": "object?"
 			},
 			"variants": [
 				{
@@ -10750,7 +11082,8 @@
 				"statusCode": null,
 				"priority": null,
 				"enabled": null,
-				"conditions": null
+				"conditions": null,
+				"schedule": null
 			},
 			"bodyTypes": {
 				"resourceType": "string?",
@@ -10761,7 +11094,8 @@
 				"statusCode": "integer?",
 				"priority": "integer?",
 				"enabled": "boolean?",
-				"conditions": "array?"
+				"conditions": "array?",
+				"schedule": "object?"
 			},
 			"variants": [
 				{
@@ -10809,6 +11143,18 @@
 						"password",
 						"userId"
 					]
+				}
+			]
+		},
+		"POST /account/devices": {
+			"id": "accountCreateDevice",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "accountCreateDevice",
+					"required": []
 				}
 			]
 		},
@@ -11000,6 +11346,29 @@
 				}
 			]
 		},
+		"POST /account/sessions/ldap": {
+			"id": "accountCreateLDAPSession",
+			"query": {},
+			"body": {
+				"username": null,
+				"password": null,
+				"duration": null
+			},
+			"bodyTypes": {
+				"username": "string",
+				"password": "string",
+				"duration": "integer?"
+			},
+			"variants": [
+				{
+					"name": "accountCreateLDAPSession",
+					"required": [
+						"password",
+						"username"
+					]
+				}
+			]
+		},
 		"POST /account/sessions/token": {
 			"id": "accountCreateSession",
 			"query": {},
@@ -11162,14 +11531,22 @@
 				"name": null,
 				"domain": null,
 				"enabled": null,
-				"allowedOrigins": null
+				"allowedOrigins": null,
+				"identifyUsers": null,
+				"type": [
+					"web",
+					"mobile",
+					"agent"
+				]
 			},
 			"bodyTypes": {
 				"propertyId": "string",
 				"name": "string",
 				"domain": "string",
 				"enabled": "boolean",
-				"allowedOrigins": "array"
+				"allowedOrigins": "array",
+				"identifyUsers": "boolean",
+				"type": "string"
 			},
 			"variants": [
 				{
@@ -12874,8 +13251,11 @@
 					"policies.write",
 					"project.policies.read",
 					"project.policies.write",
+					"project.videos.profiles.read",
+					"project.videos.profiles.write",
 					"project.oauth2.read",
 					"project.oauth2.write",
+					"project.ldap.write",
 					"templates.read",
 					"templates.write",
 					"stages.read",
@@ -12952,6 +13332,7 @@
 					"monitors.read",
 					"monitors.write",
 					"alerts.read",
+					"alerts.write",
 					"locale.read",
 					"avatars.read",
 					"avatars.write",
@@ -12971,6 +13352,9 @@
 					"reviews.write",
 					"presences.read",
 					"presences.write",
+					"videos.play",
+					"videos.read",
+					"videos.write",
 					"dedicatedDatabases.execute",
 					"backups.policies.read",
 					"backups.policies.write",
@@ -13003,7 +13387,10 @@
 				"runtimeSpecification": null,
 				"deploymentRetention": null,
 				"interval": null,
-				"description": null
+				"description": null,
+				"providerComments": null,
+				"providerDeployments": null,
+				"providerStatuses": null
 			},
 			"bodyTypes": {
 				"functionId": "string",
@@ -13029,7 +13416,10 @@
 				"runtimeSpecification": "string",
 				"deploymentRetention": "integer",
 				"interval": "integer",
-				"description": "string"
+				"description": "string",
+				"providerComments": "boolean",
+				"providerDeployments": "boolean",
+				"providerStatuses": "boolean"
 			},
 			"variants": [
 				{
@@ -14441,7 +14831,7 @@
 				"cooldown": null,
 				"enabled": null,
 				"notify": null,
-				"critical": null
+				"severity": null
 			},
 			"bodyTypes": {
 				"monitorId": "string",
@@ -14451,7 +14841,7 @@
 				"cooldown": "integer",
 				"enabled": "boolean",
 				"notify": "array",
-				"critical": "boolean"
+				"severity": "string"
 			},
 			"variants": [
 				{
@@ -15043,8 +15433,11 @@
 					"policies.write",
 					"project.policies.read",
 					"project.policies.write",
+					"project.videos.profiles.read",
+					"project.videos.profiles.write",
 					"project.oauth2.read",
 					"project.oauth2.write",
+					"project.ldap.write",
 					"templates.read",
 					"templates.write",
 					"stages.read",
@@ -15121,6 +15514,7 @@
 					"monitors.read",
 					"monitors.write",
 					"alerts.read",
+					"alerts.write",
 					"locale.read",
 					"avatars.read",
 					"avatars.write",
@@ -15140,6 +15534,9 @@
 					"reviews.write",
 					"presences.read",
 					"presences.write",
+					"videos.play",
+					"videos.read",
+					"videos.write",
 					"dedicatedDatabases.execute",
 					"backups.policies.read",
 					"backups.policies.write",
@@ -15497,8 +15894,11 @@
 					"policies.write",
 					"project.policies.read",
 					"project.policies.write",
+					"project.videos.profiles.read",
+					"project.videos.profiles.write",
 					"project.oauth2.read",
 					"project.oauth2.write",
+					"project.ldap.write",
 					"templates.read",
 					"templates.write",
 					"stages.read",
@@ -15575,6 +15975,7 @@
 					"monitors.read",
 					"monitors.write",
 					"alerts.read",
+					"alerts.write",
 					"locale.read",
 					"avatars.read",
 					"avatars.write",
@@ -15594,6 +15995,9 @@
 					"reviews.write",
 					"presences.read",
 					"presences.write",
+					"videos.play",
+					"videos.read",
+					"videos.write",
 					"dedicatedDatabases.execute",
 					"backups.policies.read",
 					"backups.policies.write",
@@ -15628,6 +16032,24 @@
 						"duration",
 						"scopes"
 					]
+				}
+			]
+		},
+		"POST /project/ldap/tests": {
+			"id": "projectCreateLDAPTest",
+			"query": {},
+			"body": {
+				"username": null,
+				"password": null
+			},
+			"bodyTypes": {
+				"username": "string",
+				"password": "string"
+			},
+			"variants": [
+				{
+					"name": "projectCreateLDAPTest",
+					"required": []
 				}
 			]
 		},
@@ -16136,8 +16558,11 @@
 					"policies.write",
 					"project.policies.read",
 					"project.policies.write",
+					"project.videos.profiles.read",
+					"project.videos.profiles.write",
 					"project.oauth2.read",
 					"project.oauth2.write",
+					"project.ldap.write",
 					"templates.read",
 					"templates.write",
 					"stages.read",
@@ -16214,6 +16639,7 @@
 					"monitors.read",
 					"monitors.write",
 					"alerts.read",
+					"alerts.write",
 					"locale.read",
 					"avatars.read",
 					"avatars.write",
@@ -16233,6 +16659,9 @@
 					"reviews.write",
 					"presences.read",
 					"presences.write",
+					"videos.play",
+					"videos.read",
+					"videos.write",
 					"dedicatedDatabases.execute",
 					"backups.policies.read",
 					"backups.policies.write",
@@ -16254,7 +16683,10 @@
 					"analytics.read",
 					"analytics.write"
 				],
-				"description": null
+				"description": null,
+				"providerComments": null,
+				"providerDeployments": null,
+				"providerStatuses": null
 			},
 			"bodyTypes": {
 				"siteId": "string",
@@ -16281,7 +16713,10 @@
 				"runtimeSpecification": "string",
 				"deploymentRetention": "integer",
 				"scopes": "array",
-				"description": "string"
+				"description": "string",
+				"providerComments": "boolean",
+				"providerDeployments": "boolean",
+				"providerStatuses": "boolean"
 			},
 			"variants": [
 				{
@@ -17897,7 +18332,8 @@
 				"description": null,
 				"priority": null,
 				"enabled": null,
-				"conditions": null
+				"conditions": null,
+				"schedule": null
 			},
 			"bodyTypes": {
 				"ruleId": "string",
@@ -17907,7 +18343,8 @@
 				"description": "string",
 				"priority": "integer",
 				"enabled": "boolean",
-				"conditions": "array"
+				"conditions": "array",
+				"schedule": "object?"
 			},
 			"variants": [
 				{
@@ -17934,7 +18371,8 @@
 				"enabled": null,
 				"conditions": null,
 				"difficulty": null,
-				"ttl": null
+				"ttl": null,
+				"schedule": null
 			},
 			"bodyTypes": {
 				"ruleId": "string",
@@ -17947,7 +18385,8 @@
 				"enabled": "boolean",
 				"conditions": "array",
 				"difficulty": "integer",
-				"ttl": "integer"
+				"ttl": "integer",
+				"schedule": "object?"
 			},
 			"variants": [
 				{
@@ -17971,7 +18410,8 @@
 				"description": null,
 				"priority": null,
 				"enabled": null,
-				"conditions": null
+				"conditions": null,
+				"schedule": null
 			},
 			"bodyTypes": {
 				"ruleId": "string",
@@ -17981,7 +18421,8 @@
 				"description": "string",
 				"priority": "integer",
 				"enabled": "boolean",
-				"conditions": "array"
+				"conditions": "array",
+				"schedule": "object?"
 			},
 			"variants": [
 				{
@@ -18010,7 +18451,8 @@
 				"maxBucketSize": null,
 				"priority": null,
 				"enabled": null,
-				"conditions": null
+				"conditions": null,
+				"schedule": null
 			},
 			"bodyTypes": {
 				"ruleId": "string",
@@ -18025,7 +18467,8 @@
 				"maxBucketSize": "integer?",
 				"priority": "integer",
 				"enabled": "boolean",
-				"conditions": "array"
+				"conditions": "array",
+				"schedule": "object?"
 			},
 			"variants": [
 				{
@@ -18053,7 +18496,8 @@
 				"statusCode": null,
 				"priority": null,
 				"enabled": null,
-				"conditions": null
+				"conditions": null,
+				"schedule": null
 			},
 			"bodyTypes": {
 				"ruleId": "string",
@@ -18065,7 +18509,8 @@
 				"statusCode": "integer",
 				"priority": "integer",
 				"enabled": "boolean",
-				"conditions": "array"
+				"conditions": "array",
+				"schedule": "object?"
 			},
 			"variants": [
 				{
@@ -19072,8 +19517,11 @@
 					"policies.write",
 					"project.policies.read",
 					"project.policies.write",
+					"project.videos.profiles.read",
+					"project.videos.profiles.write",
 					"project.oauth2.read",
 					"project.oauth2.write",
+					"project.ldap.write",
 					"templates.read",
 					"templates.write",
 					"stages.read",
@@ -19150,6 +19598,7 @@
 					"monitors.read",
 					"monitors.write",
 					"alerts.read",
+					"alerts.write",
 					"locale.read",
 					"avatars.read",
 					"avatars.write",
@@ -19169,6 +19618,9 @@
 					"reviews.write",
 					"presences.read",
 					"presences.write",
+					"videos.play",
+					"videos.read",
+					"videos.write",
 					"dedicatedDatabases.execute",
 					"backups.policies.read",
 					"backups.policies.write",
@@ -19202,32 +19654,38 @@
 				"deploymentRetention": null,
 				"interval": null,
 				"description": null,
+				"providerComments": null,
+				"providerDeployments": null,
+				"providerStatuses": null,
 				"emailEnabled": null
 			},
 			"bodyTypes": {
 				"name": "string",
 				"runtime": "string",
-				"execute": "array",
-				"events": "array",
-				"schedule": "string",
-				"timeout": "integer",
-				"enabled": "boolean",
-				"logging": "boolean",
-				"entrypoint": "string",
-				"commands": "string",
-				"scopes": "array",
+				"execute": "array?",
+				"events": "array?",
+				"schedule": "string?",
+				"timeout": "integer?",
+				"enabled": "boolean?",
+				"logging": "boolean?",
+				"entrypoint": "string?",
+				"commands": "string?",
+				"scopes": "array?",
 				"installationId": "string",
 				"providerRepositoryId": "string?",
 				"providerBranch": "string",
-				"providerSilentMode": "boolean",
+				"providerSilentMode": "boolean?",
 				"providerRootDirectory": "string",
 				"providerBranches": "array?",
 				"providerPaths": "array?",
 				"buildSpecification": "string?",
 				"runtimeSpecification": "string?",
-				"deploymentRetention": "integer",
+				"deploymentRetention": "integer?",
 				"interval": "integer?",
 				"description": "string?",
+				"providerComments": "boolean?",
+				"providerDeployments": "boolean?",
+				"providerStatuses": "boolean?",
 				"emailEnabled": "boolean?"
 			},
 			"variants": [
@@ -19304,7 +19762,7 @@
 				"cooldown": null,
 				"enabled": null,
 				"notify": null,
-				"critical": null
+				"severity": null
 			},
 			"bodyTypes": {
 				"name": "string?",
@@ -19313,7 +19771,7 @@
 				"cooldown": "integer?",
 				"enabled": "boolean?",
 				"notify": "array?",
-				"critical": "boolean?"
+				"severity": "string?"
 			},
 			"variants": [
 				{
@@ -19408,8 +19866,11 @@
 					"policies.write",
 					"project.policies.read",
 					"project.policies.write",
+					"project.videos.profiles.read",
+					"project.videos.profiles.write",
 					"project.oauth2.read",
 					"project.oauth2.write",
+					"project.ldap.write",
 					"templates.read",
 					"templates.write",
 					"stages.read",
@@ -19486,6 +19947,7 @@
 					"monitors.read",
 					"monitors.write",
 					"alerts.read",
+					"alerts.write",
 					"locale.read",
 					"avatars.read",
 					"avatars.write",
@@ -19505,6 +19967,9 @@
 					"reviews.write",
 					"presences.read",
 					"presences.write",
+					"videos.play",
+					"videos.read",
+					"videos.write",
 					"dedicatedDatabases.execute",
 					"backups.policies.read",
 					"backups.policies.write",
@@ -19630,8 +20095,11 @@
 					"policies.write",
 					"project.policies.read",
 					"project.policies.write",
+					"project.videos.profiles.read",
+					"project.videos.profiles.write",
 					"project.oauth2.read",
 					"project.oauth2.write",
+					"project.ldap.write",
 					"templates.read",
 					"templates.write",
 					"stages.read",
@@ -19708,6 +20176,7 @@
 					"monitors.read",
 					"monitors.write",
 					"alerts.read",
+					"alerts.write",
 					"locale.read",
 					"avatars.read",
 					"avatars.write",
@@ -19727,6 +20196,9 @@
 					"reviews.write",
 					"presences.read",
 					"presences.write",
+					"videos.play",
+					"videos.read",
+					"videos.write",
 					"dedicatedDatabases.execute",
 					"backups.policies.read",
 					"backups.policies.write",
@@ -20162,8 +20634,11 @@
 					"policies.write",
 					"project.policies.read",
 					"project.policies.write",
+					"project.videos.profiles.read",
+					"project.videos.profiles.write",
 					"project.oauth2.read",
 					"project.oauth2.write",
+					"project.ldap.write",
 					"templates.read",
 					"templates.write",
 					"stages.read",
@@ -20240,6 +20715,7 @@
 					"monitors.read",
 					"monitors.write",
 					"alerts.read",
+					"alerts.write",
 					"locale.read",
 					"avatars.read",
 					"avatars.write",
@@ -20259,6 +20735,9 @@
 					"reviews.write",
 					"presences.read",
 					"presences.write",
+					"videos.play",
+					"videos.read",
+					"videos.write",
 					"dedicatedDatabases.execute",
 					"backups.policies.read",
 					"backups.policies.write",
@@ -20280,33 +20759,39 @@
 					"analytics.read",
 					"analytics.write"
 				],
-				"description": null
+				"description": null,
+				"providerComments": null,
+				"providerDeployments": null,
+				"providerStatuses": null
 			},
 			"bodyTypes": {
 				"name": "string",
 				"framework": "string",
-				"enabled": "boolean",
-				"logging": "boolean",
-				"timeout": "integer",
-				"installCommand": "string",
-				"buildCommand": "string",
-				"startCommand": "string",
-				"outputDirectory": "string",
+				"enabled": "boolean?",
+				"logging": "boolean?",
+				"timeout": "integer?",
+				"installCommand": "string?",
+				"buildCommand": "string?",
+				"startCommand": "string?",
+				"outputDirectory": "string?",
 				"buildRuntime": "string",
-				"adapter": "string",
-				"fallbackFile": "string",
+				"adapter": "string?",
+				"fallbackFile": "string?",
 				"installationId": "string",
 				"providerRepositoryId": "string?",
 				"providerBranch": "string",
-				"providerSilentMode": "boolean",
+				"providerSilentMode": "boolean?",
 				"providerRootDirectory": "string",
 				"providerBranches": "array?",
 				"providerPaths": "array?",
 				"buildSpecification": "string?",
-				"runtimeSpecification": "string",
-				"deploymentRetention": "integer",
+				"runtimeSpecification": "string?",
+				"deploymentRetention": "integer?",
 				"scopes": "array?",
-				"description": "string?"
+				"description": "string?",
+				"providerComments": "boolean?",
+				"providerDeployments": "boolean?",
+				"providerStatuses": "boolean?"
 			},
 			"variants": [
 				{

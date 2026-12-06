@@ -10,6 +10,7 @@ import {
 	getRowData,
 	getSortQueries,
 	getStringListParameter,
+	imageFormatOf,
 	lookupEnum,
 	parseJsonArrayParameter,
 	parseJsonParameter,
@@ -441,5 +442,33 @@ describe('fetchAllPagesByOffset', () => {
 				0,
 			),
 		).rejects.toThrow(/Cursor queries are not supported/);
+	});
+});
+
+describe('imageFormatOf', () => {
+	/** An ISO base media file header: an ftyp box with a major brand and compatible brands. */
+	const ftyp = (major: string, ...compatible: string[]): Buffer => {
+		const brands = [major, '\0\0\0\0', ...compatible].join('');
+		const size = Buffer.alloc(4);
+		size.writeUInt32BE(8 + brands.length);
+		return Buffer.concat([size, Buffer.from(`ftyp${brands}`, 'latin1'), Buffer.alloc(16)]);
+	};
+
+	it.each([
+		['png', Buffer.from('89504e470d0a1a0a0000', 'hex'), 'image/png'],
+		['jpg', Buffer.from('ffd8ffe000104a464946', 'hex'), 'image/jpeg'],
+		['gif', Buffer.from('GIF89a\x01\x00', 'latin1'), 'image/gif'],
+		['webp', Buffer.from('RIFF\x24\x00\x00\x00WEBPVP8 ', 'latin1'), 'image/webp'],
+		['avif', ftyp('avif', 'mif1', 'miaf'), 'image/avif'],
+		['avif', ftyp('mif1', 'miaf', 'avif'), 'image/avif'],
+		['heic', ftyp('heic', 'mif1', 'heic'), 'image/heic'],
+	])('reads %s from the first bytes', (extension, content, mimeType) => {
+		expect(imageFormatOf(content)).toEqual({ extension, mimeType });
+	});
+
+	it('returns undefined for anything that is not an image it knows', () => {
+		expect(imageFormatOf(Buffer.from('image-bytes'))).toBeUndefined();
+		expect(imageFormatOf(Buffer.alloc(0))).toBeUndefined();
+		expect(imageFormatOf(ftyp('isom', 'mp41'))).toBeUndefined();
 	});
 });

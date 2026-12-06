@@ -313,6 +313,53 @@ export function stripHexHash(value?: unknown): string | undefined {
 }
 
 /**
+ * The Accept header for an image requested with the `auto` output format:
+ * Appwrite serves AVIF or WebP only when the request says it accepts them.
+ */
+export const AUTO_IMAGE_ACCEPT = 'image/avif,image/webp,image/*,*/*';
+
+/** ISO base media brands of an AVIF image, and of a HEIF image such as HEIC. */
+const AVIF_BRANDS = new Set(['avif', 'avis']);
+const HEIF_BRANDS = new Set(['heic', 'heix', 'heim', 'heis', 'hevc', 'hevx', 'mif1', 'msf1']);
+
+/**
+ * The format of an image, read from its first bytes: what Appwrite returned
+ * for the `auto` output format, which the request alone does not tell.
+ * Undefined for anything else.
+ */
+export function imageFormatOf(
+	content: Buffer,
+): { extension: string; mimeType: string } | undefined {
+	const ascii = (start: number, end: number): string => content.toString('latin1', start, end);
+	if (content.length >= 8 && content.readUInt32BE(0) === 0x89504e47) {
+		return { extension: 'png', mimeType: 'image/png' };
+	}
+	if (content.length >= 3 && content[0] === 0xff && content[1] === 0xd8 && content[2] === 0xff) {
+		return { extension: 'jpg', mimeType: 'image/jpeg' };
+	}
+	if (ascii(0, 6) === 'GIF87a' || ascii(0, 6) === 'GIF89a') {
+		return { extension: 'gif', mimeType: 'image/gif' };
+	}
+	if (ascii(0, 4) === 'RIFF' && ascii(8, 12) === 'WEBP') {
+		return { extension: 'webp', mimeType: 'image/webp' };
+	}
+	if (content.length >= 12 && ascii(4, 8) === 'ftyp') {
+		// The ftyp box lists the major brand, then compatible brands; a
+		// generic `mif1` major brand names AVIF among the compatible ones.
+		const boxEnd = Math.min(content.readUInt32BE(0), content.length);
+		const brands = [ascii(8, 12)];
+		for (let offset = 16; offset + 4 <= boxEnd; offset += 4) brands.push(ascii(offset, offset + 4));
+		if (brands.some((brand) => AVIF_BRANDS.has(brand))) {
+			return { extension: 'avif', mimeType: 'image/avif' };
+		}
+		if (brands.some((brand) => HEIF_BRANDS.has(brand))) {
+			return { extension: 'heic', mimeType: 'image/heic' };
+		}
+	}
+	return undefined;
+}
+
+/**
  * Look an Appwrite enum value up by its UI value, failing with a node-level
  * error rather than silently sending `undefined` for an unmapped key.
  */

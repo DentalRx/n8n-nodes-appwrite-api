@@ -388,7 +388,7 @@ describe('URLs for the browser', () => {
 		expect(queryKeys(url).filter((key) => !accepted.includes(key))).toEqual(['project']);
 	});
 
-	it('offer exactly the providers of the OAuthProvider enum of Appwrite 2.6', () => {
+	it('offer exactly the providers of the OAuthProvider enum of Appwrite 2.7', () => {
 		const provider = node.description.properties.find(
 			(property) =>
 				property.name === 'oauth2Provider' &&
@@ -425,6 +425,7 @@ describe('URLs for the browser', () => {
 				'kick',
 				'linkedin',
 				'microsoft',
+				'naver',
 				'notion',
 				'oidc',
 				'okta',
@@ -440,8 +441,11 @@ describe('URLs for the browser', () => {
 				'tradeshift',
 				'tradeshiftBox',
 				'twitch',
+				'vipps',
+				'vippsSandbox',
 				'webflow',
 				'wordpress',
+				'workos',
 				'x',
 				'yahoo',
 				'yammer',
