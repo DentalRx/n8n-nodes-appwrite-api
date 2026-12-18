@@ -208,6 +208,90 @@ describe('Account operations that sign users in or email them secrets', () => {
 		expect(requests[0].body).toEqual(body);
 	});
 
+	it('exchange a sign-in token for a session by its token ID', async () => {
+		const { requests, withApiKey } = await run({
+			operation: 'createSession',
+			accountTokenId: 'token-1',
+			accountSecret: 'token-secret',
+		});
+
+		expect(withApiKey).toEqual([true]);
+		expect(requests[0].method).toBe('POST');
+		expect(requests[0].url).toBe(`${BASE_URL}/account/sessions/token`);
+		expect(requests[0].body).toEqual({ tokenId: 'token-1', secret: 'token-secret' });
+	});
+
+	it.each([
+		[
+			'link',
+			'/account/recovery',
+			{ userId: 'user-1', secret: 'recovery-secret', password: 'new-password-1' },
+		],
+		[
+			'code',
+			'/account/recovery/otp',
+			{ tokenId: 'token-1', secret: 'recovery-secret', password: 'new-password-1' },
+		],
+	])('complete a password recovery %s at its own endpoint', async (method, path, body) => {
+		const { requests, withApiKey } = await run({
+			operation: 'completeRecovery',
+			accountEmailMethod: method,
+			userId: USER,
+			accountTokenId: 'token-1',
+			accountSecret: 'recovery-secret',
+			password: 'new-password-1',
+		});
+
+		expect(withApiKey).toEqual([true]);
+		expect(requests[0].method).toBe('PUT');
+		expect(requests[0].url).toBe(`${BASE_URL}${path}`);
+		expect(requests[0].body).toEqual(body);
+	});
+
+	it.each([
+		['createSession', {}],
+		['completeRecovery', { accountEmailMethod: 'code', password: 'new-password-1' }],
+	])('refuse %s with a blank token ID', async (operation, parameters) => {
+		const { context, requests } = createExecuteContext({
+			parameters: {
+				resource: 'account',
+				operation,
+				accountTokenId: '  ',
+				accountSecret: 'secret',
+				...parameters,
+			},
+		});
+
+		const failure = await node.execute.call(context).catch((error: unknown) => error);
+		expect(failure).toBeInstanceOf(NodeOperationError);
+		expect((failure as NodeOperationError).message).toBe("The 'Token ID' parameter is empty");
+		expect(requests).toHaveLength(0);
+	});
+
+	it('ask for the token ID only where Appwrite takes one instead of the user', () => {
+		const shownFor = (name: string) =>
+			node.description.properties
+				.filter(
+					(property) =>
+						property.name === name &&
+						(property.displayOptions?.show?.resource as string[]).includes('account'),
+				)
+				.map((property) => property.displayOptions?.show);
+
+		expect(shownFor('accountTokenId')).toEqual([
+			{ resource: ['account'], operation: ['createSession'] },
+			{ resource: ['account'], operation: ['completeRecovery'], accountEmailMethod: ['code'] },
+		]);
+		expect(shownFor('userId')).toContainEqual({
+			resource: ['account'],
+			operation: ['completeRecovery'],
+			accountEmailMethod: ['link'],
+		});
+		expect(
+			shownFor('userId').some((show) => (show?.operation as string[]).includes('createSession')),
+		).toBe(false);
+	});
+
 	it('let an ID token sign-in link the identity to a signed-in user instead', async () => {
 		const withKey = await run({
 			operation: 'createIdTokenSession',

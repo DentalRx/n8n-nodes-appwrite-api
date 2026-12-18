@@ -22,6 +22,8 @@ import { appwriteApiRequest } from '../transport';
 const PROVIDER_PATHS: Record<string, string> = {
 	apns: 'apns',
 	appwrite: 'appwrite',
+	'bird-email': 'bird-email',
+	'bird-sms': 'bird-sms',
 	fcm: 'fcm',
 	mailgun: 'mailgun',
 	msg91: 'msg91',

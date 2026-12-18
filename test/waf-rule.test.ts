@@ -21,17 +21,9 @@ const ACTIONS: Record<string, string> = {
 	redirect: 'redirect',
 };
 
-/**
- * The challenge endpoints take a challenge type whose only value is the
- * default, so the node deliberately does not send it.
- */
-const NOT_OFFERED = ['challengeType'];
-
-/** The body keys Appwrite documents for an endpoint, minus the ones the node does not offer. */
+/** The body keys Appwrite documents for an endpoint. */
 function specBodyKeys(key: string): string[] {
-	return Object.keys(operations[key].body)
-		.filter((name) => !NOT_OFFERED.includes(name))
-		.sort();
+	return Object.keys(operations[key].body).sort();
 }
 
 /** The collection (Options or Update Fields) the node shows for an action. */
@@ -168,6 +160,84 @@ describe('Firewall Rule', () => {
 		expect(body).toMatchObject({ priority: 10 });
 		expect(body).not.toHaveProperty('difficulty');
 		expect(body).not.toHaveProperty('strategy');
+	});
+
+	describe('password challenges', () => {
+		it('creates a password challenge with its password and attempt limits', async () => {
+			const { requests, body } = await run({
+				operation: 'create',
+				wafRuleType: 'challenge',
+				name: 'Staging password',
+				wafResourceType: 'sites',
+				wafRuleSiteId: 'staging',
+				options: {
+					wafChallengeType: 'password',
+					wafChallengePassword: 'correct-horse-battery',
+					wafChallengeAttempts: 5,
+					wafChallengeAttemptsInterval: 600,
+				},
+			});
+			expect(requests[0].url).toBe(`${BASE_URL}/waf/rules/challenge`);
+			expect(body).toMatchObject({
+				resourceType: 'sites',
+				resourceId: 'staging',
+				challengeType: 'password',
+				password: 'correct-horse-battery',
+				attempts: 5,
+				attemptsInterval: 600,
+			});
+		});
+
+		it('leaves the challenge type, password and limits out unless they are added', async () => {
+			const { body } = await run({
+				operation: 'create',
+				wafRuleType: 'challenge',
+				name: 'Challenge',
+				options: { wafChallengeDifficulty: 4 },
+			});
+			expect(body).toMatchObject({ difficulty: 4 });
+			for (const key of ['challengeType', 'password', 'attempts', 'attemptsInterval']) {
+				expect(body).not.toHaveProperty(key);
+			}
+		});
+
+		it('replaces only the password on update, keeping the other settings', async () => {
+			const { requests, body } = await run({
+				operation: 'update',
+				wafRuleType: 'challenge',
+				wafRuleId: ruleLocator,
+				updateFields: { wafChallengePassword: 'new-password-1' },
+			});
+			expect(requests[0].method).toBe('PATCH');
+			expect(requests[0].url).toBe(`${BASE_URL}/waf/rules/challenge/rule1`);
+			expect(body).toEqual({ password: 'new-password-1' });
+		});
+
+		it('never sends a challenge password for another action', async () => {
+			const { body } = await run({
+				operation: 'create',
+				wafRuleType: 'deny',
+				name: 'Deny',
+				options: { wafChallengeType: 'password', wafChallengePassword: 'left-behind' },
+			});
+			expect(body).not.toHaveProperty('challengeType');
+			expect(body).not.toHaveProperty('password');
+		});
+
+		it('offers the two challenge types Appwrite describes, on create and update', () => {
+			for (const [name, operation] of [
+				['options', 'create'],
+				['updateFields', 'update'],
+			]) {
+				const type = (
+					collectionFor(name, operation, 'challenge').options as INodeProperties[]
+				).find((option) => option.name === 'wafChallengeType');
+				expect(
+					(type?.options as INodePropertyOptions[]).map((option) => option.value).sort(),
+				).toEqual(['compute', 'password']);
+				expect(type?.default).toBe('compute');
+			}
+		});
 	});
 
 	it('names a site by its ID', async () => {

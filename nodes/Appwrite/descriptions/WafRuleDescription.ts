@@ -126,6 +126,30 @@ const maxBucketSize: WafRuleSetting = {
 	},
 };
 
+const challengeType: WafRuleSetting = {
+	key: 'challengeType',
+	property: {
+		displayName: 'Challenge Type',
+		name: 'wafChallengeType',
+		type: 'options',
+		options: [
+			{
+				name: 'Password',
+				value: 'password',
+				description:
+					'Ask the visitor for a password, set with Password. Functions and sites only, not the API.',
+			},
+			{
+				name: 'Proof of Work',
+				value: 'compute',
+				description: "Make the visitor's browser solve a puzzle as hard as Difficulty",
+			},
+		],
+		default: 'compute',
+		description: 'What the visitor must do to pass the challenge',
+	},
+};
+
 const difficulty: WafRuleSetting = {
 	key: 'difficulty',
 	property: {
@@ -135,7 +159,46 @@ const difficulty: WafRuleSetting = {
 		typeOptions: { minValue: 1, maxValue: 5 },
 		default: 3,
 		description:
-			"How much proof-of-work the visitor's browser must do, from 1 (easiest) to 5 (hardest)",
+			"How much proof-of-work the visitor's browser must do, from 1 (easiest) to 5 (hardest). Password challenges ignore it.",
+	},
+};
+
+/** The password a Password challenge asks for; what leaving it out means differs on update. */
+const challengePassword = (description: string): WafRuleSetting => ({
+	key: 'password',
+	property: {
+		displayName: 'Password',
+		name: 'wafChallengePassword',
+		type: 'string',
+		typeOptions: { password: true },
+		default: '',
+		description,
+	},
+});
+
+const attempts: WafRuleSetting = {
+	key: 'attempts',
+	property: {
+		displayName: 'Attempts',
+		name: 'wafChallengeAttempts',
+		type: 'number',
+		typeOptions: { minValue: 1, maxValue: 100 },
+		default: 10,
+		description:
+			'How many wrong passwords one visitor (per IP address) may try before waiting, from 1 to 100. Password challenges only; Appwrite uses 10 when it is left out.',
+	},
+};
+
+const attemptsInterval: WafRuleSetting = {
+	key: 'attemptsInterval',
+	property: {
+		displayName: 'Attempts Interval (Seconds)',
+		name: 'wafChallengeAttemptsInterval',
+		type: 'number',
+		typeOptions: { minValue: 60, maxValue: 86400 },
+		default: 300,
+		description:
+			'The window the attempts are counted over, in seconds, from 60 to 86400. Password challenges only; Appwrite uses 300 when it is left out.',
 	},
 };
 
@@ -181,11 +244,7 @@ const statusCode: WafRuleSetting = {
 	},
 };
 
-/**
- * Every rule action, with the settings its endpoints take beyond the common
- * ones. The challenge endpoints also take a challenge type, whose only value
- * is the default proof-of-work (`compute`), so the node does not ask for it.
- */
+/** Every rule action, with the settings its endpoints take beyond the common ones. */
 export const WAF_RULE_TYPES: WafRuleType[] = [
 	{
 		option: {
@@ -202,12 +261,31 @@ export const WAF_RULE_TYPES: WafRuleType[] = [
 		option: {
 			name: 'Challenge',
 			value: 'challenge',
-			description: "Make the visitor's browser solve a proof-of-work puzzle before continuing",
+			description:
+				"Make the visitor's browser solve a proof-of-work puzzle, or the visitor enter a password, before continuing",
 		},
 		path: 'challenge',
 		required: [],
-		createOptions: [difficulty, ttl],
-		updateFields: [difficulty, ttl],
+		createOptions: [
+			attempts,
+			attemptsInterval,
+			challengeType,
+			difficulty,
+			challengePassword(
+				'The password visitors enter to pass the challenge, 8 to 256 characters. Required when Challenge Type is Password, and accepted only then. Appwrite stores only a hash of it.',
+			),
+			ttl,
+		],
+		updateFields: [
+			attempts,
+			attemptsInterval,
+			challengeType,
+			difficulty,
+			challengePassword(
+				'A new password for a Password challenge, 8 to 256 characters. Leave this field out to keep the current password; it is required when switching the challenge type to Password. Appwrite stores only a hash of it.',
+			),
+			ttl,
+		],
 	},
 	{
 		option: {

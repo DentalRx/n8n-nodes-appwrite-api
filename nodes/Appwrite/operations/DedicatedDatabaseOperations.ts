@@ -190,15 +190,11 @@ const SUB_RECORD_DELETES = new Map<string, SubRecord>([
 ]);
 
 /**
- * The pooler's CPU and memory overrides, which go back to a default
- * proportional to the database's size when sent as null.
+ * The pooler settings Update Connection Pooler sends. Appwrite 2.8 dropped the
+ * pooler's CPU and memory overrides, so a workflow saved before then may still
+ * hold them; they are left out rather than rejected by the API.
  */
-const POOLER_QUANTITIES = [
-	'poolerCpuLimit',
-	'poolerCpuRequest',
-	'poolerMemoryLimit',
-	'poolerMemoryRequest',
-];
+const POOLER_SETTINGS = ['defaultPoolSize', 'maxConnections', 'mode', 'readWriteSplitting'];
 
 /** Entries fetched per page when Return All pages by offset. */
 const PAGE_SIZE = 100;
@@ -610,11 +606,9 @@ export async function executeDedicatedDatabaseOperation(
 
 	if (operation === 'updatePooler') {
 		const updateFields = getCollectionParameter.call(this, 'updateFields', i);
-		const body: IDataObject = { ...updateFields };
-		// An override emptied in the UI means "back to the default", which the
-		// API applies for null; leaving it out would keep the old override.
-		for (const key of POOLER_QUANTITIES) {
-			if (body[key] === '') body[key] = null;
+		const body: IDataObject = {};
+		for (const key of POOLER_SETTINGS) {
+			if (updateFields[key] !== undefined) body[key] = updateFields[key];
 		}
 		return toItems(await request('PATCH', `${databasePath()}/pooler`, { body }), i);
 	}

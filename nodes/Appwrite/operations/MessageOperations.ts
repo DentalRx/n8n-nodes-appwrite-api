@@ -69,6 +69,7 @@ interface PushMessageFields {
 	scheduledAt?: string;
 	contentAvailable?: boolean;
 	critical?: boolean;
+	mutableContent?: boolean;
 	priority?: string;
 }
 
@@ -187,6 +188,7 @@ export async function executeMessageOperation(
 					scheduledAt: options.scheduledAt || undefined,
 					contentAvailable: options.contentAvailable,
 					critical: options.critical,
+					mutableContent: options.mutableContent,
 					priority:
 						options.priority === undefined
 							? undefined
@@ -391,6 +393,7 @@ export async function executeMessageOperation(
 					scheduledAt: updateFields.scheduledAt || undefined,
 					contentAvailable: updateFields.contentAvailable,
 					critical: updateFields.critical,
+					mutableContent: updateFields.mutableContent,
 					priority:
 						updateFields.priority === undefined
 							? undefined
