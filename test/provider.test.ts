@@ -31,6 +31,8 @@ const providerTypes = providerTypeOptions.map((option) => option.value as string
 const SECRETS: Record<string, string[]> = {
 	apns: ['authKey'],
 	appwrite: [],
+	'bird-email': ['apiKey'],
+	'bird-sms': ['apiKey'],
 	fcm: ['serviceAccountJSON'],
 	mailgun: ['apiKey'],
 	msg91: ['authKey'],
@@ -121,7 +123,7 @@ const sortedKeys = (data: object): string[] => Object.keys(data).sort();
 describe('Provider types', () => {
 	it('offer one type per provider endpoint Appwrite documents', () => {
 		const documented = Object.keys(operations)
-			.map((key) => /^POST \/messaging\/providers\/([a-z0-9]+)$/.exec(key)?.[1])
+			.map((key) => /^POST \/messaging\/providers\/([a-z0-9-]+)$/.exec(key)?.[1])
 			.filter((segment): segment is string => segment !== undefined);
 		expect([...providerTypes].sort()).toEqual(documented.sort());
 		expect(sortedKeys(SECRETS)).toEqual([...providerTypes].sort());

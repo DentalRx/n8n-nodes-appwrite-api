@@ -396,6 +396,14 @@ export const messageFields: INodeProperties[] = [
 					'Image for the push notification. Must be a compound ID of a JPEG, PNG, or BMP image in Appwrite Storage, formatted as &lt;BUCKET_ID&gt;:&lt;FILE_ID&gt;.',
 			},
 			{
+				displayName: 'Mutable Content',
+				name: 'mutableContent',
+				type: 'boolean',
+				default: false,
+				description:
+					"Whether iOS runs the app's notification service extension before showing the notification, so it can change the content. A push with an image always sets it. Available only on iOS.",
+			},
+			{
 				displayName: 'Priority',
 				name: 'priority',
 				type: 'options',
@@ -672,6 +680,14 @@ export const messageFields: INodeProperties[] = [
 				placeholder: 'e.g. bucket-1:file-1',
 				description:
 					'Image for the push notification. Must be a compound ID of a JPEG, PNG, or BMP image in Appwrite Storage, formatted as &lt;BUCKET_ID&gt;:&lt;FILE_ID&gt;.',
+			},
+			{
+				displayName: 'Mutable Content',
+				name: 'mutableContent',
+				type: 'boolean',
+				default: false,
+				description:
+					"Whether iOS runs the app's notification service extension before showing the notification, so it can change the content. A push with an image always sets it. Available only on iOS.",
 			},
 			{
 				displayName: 'Priority',

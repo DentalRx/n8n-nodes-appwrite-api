@@ -229,8 +229,9 @@ export async function executeAccountOperation(
 	const consentTokenPath = (id: string, tokenId: string): string =>
 		`${consentPath(id)}/tokens/${encodeURIComponent(tokenId)}`;
 
-	// The user a secret was sent to, and the secret itself.
+	// The user a secret was sent to, or the token it belongs to, and the secret itself.
 	const userId = (): string => getResourceId.call(this, 'userId', i, 'user', 'User');
+	const accountTokenId = (): string => requiredId('accountTokenId', 'Token ID');
 	const secret = (): string => getStringParameter.call(this, 'accountSecret', i);
 
 	const byCode = (): boolean =>
@@ -277,11 +278,15 @@ export async function executeAccountOperation(
 	}
 
 	if (operation === 'completeRecovery') {
-		const path = byCode() ? '/account/recovery/otp' : '/account/recovery';
 		const password = getStringParameter.call(this, 'password', i);
-		const response = await withApiKey('PUT', path, {
-			body: { userId: userId(), secret: secret(), password },
-		});
+		// A recovery code names its token; a recovery link names its user.
+		const response = byCode()
+			? await withApiKey('PUT', '/account/recovery/otp', {
+					body: { tokenId: accountTokenId(), secret: secret(), password },
+				})
+			: await withApiKey('PUT', '/account/recovery', {
+					body: { userId: userId(), secret: secret(), password },
+				});
 		return toItems(response, i);
 	}
 
@@ -422,7 +427,7 @@ export async function executeAccountOperation(
 
 	if (operation === 'createSession') {
 		const response = await withApiKey('POST', '/account/sessions/token', {
-			body: { userId: userId(), secret: secret() },
+			body: { tokenId: accountTokenId(), secret: secret() },
 		});
 		return toItems(response, i);
 	}

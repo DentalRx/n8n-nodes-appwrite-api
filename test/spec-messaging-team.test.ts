@@ -86,6 +86,39 @@ describe('Message › emails and channel ID', () => {
 		});
 		expect(omitted.body()).not.toHaveProperty('channelId');
 	});
+
+	it('sends Mutable Content (Appwrite 2.8) on create and update, only when added', async () => {
+		const created = await run({
+			resource: 'message',
+			operation: 'createPush',
+			messageId: 'm1',
+			title: 'T',
+			body: 'B',
+			users: 'u1',
+			options: { mutableContent: true },
+		});
+		expect(created.requests[0].url).toBe(`${BASE_URL}/messaging/messages/push`);
+		expect(created.body().mutableContent).toBe(true);
+
+		const updated = await run({
+			resource: 'message',
+			operation: 'updatePush',
+			messageId: 'm1',
+			updateFields: { mutableContent: false },
+		});
+		expect(updated.body().mutableContent).toBe(false);
+
+		const omitted = await run({
+			resource: 'message',
+			operation: 'createPush',
+			messageId: 'm1',
+			title: 'T',
+			body: 'B',
+			users: 'u1',
+			options: {},
+		});
+		expect(omitted.body()).not.toHaveProperty('mutableContent');
+	});
 });
 
 describe('Team › custom membership ID', () => {

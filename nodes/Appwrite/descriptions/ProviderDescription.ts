@@ -300,6 +300,32 @@ const PROVIDER_TYPES: ProviderType[] = [
 		],
 	},
 	{
+		option: { name: 'Bird Email', value: 'bird-email', description: 'Send email through Bird' },
+		settings: [
+			apiKey('Bird workspace'),
+			...emailSenderSettings.map((setting) =>
+				setting.name === 'fromEmail'
+					? {
+							...setting,
+							description:
+								'The email address messages are sent from. Its domain must be verified in the Bird workspace.',
+						}
+					: setting,
+			),
+		],
+	},
+	{
+		option: { name: 'Bird SMS', value: 'bird-sms', description: 'Send SMS through Bird' },
+		settings: [
+			apiKey('Bird workspace'),
+			{
+				...senderNumber,
+				description:
+					'The phone number messages are sent from, with a leading + and the country code, or an alphanumeric sender ID',
+			},
+		],
+	},
+	{
 		option: {
 			name: 'Firebase Cloud Messaging (FCM)',
 			value: 'fcm',

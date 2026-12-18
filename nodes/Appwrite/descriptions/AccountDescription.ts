@@ -168,7 +168,8 @@ export const accountOperations: INodeProperties[] = [
 			{
 				name: 'Complete Password Recovery',
 				value: 'completeRecovery',
-				description: 'Set a new password with the user ID and secret from the recovery email',
+				description:
+					'Set a new password with the secret from the recovery email: the user ID with a link, or the token ID with a code',
 				action: 'Complete account password recovery',
 			},
 			{
@@ -259,7 +260,7 @@ export const accountOperations: INodeProperties[] = [
 			{
 				name: 'Create Session',
 				value: 'createSession',
-				description: 'Exchange the user ID and secret of a sign-in token for a session',
+				description: 'Exchange the token ID and secret of a sign-in token for a session',
 				action: 'Create account session',
 			},
 			{
@@ -525,18 +526,58 @@ export const accountFields: INodeProperties[] = [
 	userLocator(
 		{
 			resource: ['account'],
-			operation: [
-				'completeEmailVerification',
-				'completePhoneVerification',
-				'completeRecovery',
-				'createSession',
-			],
+			operation: ['completeEmailVerification', 'completePhoneVerification'],
 		},
 		{
 			description:
 				'The user the secret was sent to. The link or token response carries it as userId.',
 		},
 	),
+	userLocator(
+		{
+			resource: ['account'],
+			operation: ['completeRecovery'],
+			accountEmailMethod: ['link'],
+		},
+		{
+			description: 'The user the recovery link was sent to. The link carries it as userId.',
+		},
+	),
+	{
+		displayName: 'Token ID',
+		name: 'accountTokenId',
+		type: 'string',
+		typeOptions: { password: true },
+		required: true,
+		default: '',
+		placeholder: 'e.g. 6650f1a2003e4b5c6d7e',
+		description:
+			'The ID of the token the secret belongs to: the ID Create Email Token or Create Phone Token returned, or the tokenId query parameter a magic URL or OAuth2 sign-in adds to your page',
+		displayOptions: {
+			show: {
+				resource: ['account'],
+				operation: ['createSession'],
+			},
+		},
+	},
+	{
+		displayName: 'Token ID',
+		name: 'accountTokenId',
+		type: 'string',
+		typeOptions: { password: true },
+		required: true,
+		default: '',
+		placeholder: 'e.g. 6650f1a2003e4b5c6d7e',
+		description:
+			'The ID of the recovery token that Create Password Recovery with method Code returned',
+		displayOptions: {
+			show: {
+				resource: ['account'],
+				operation: ['completeRecovery'],
+				accountEmailMethod: ['code'],
+			},
+		},
+	},
 	{
 		displayName: 'Secret',
 		name: 'accountSecret',
@@ -807,7 +848,7 @@ export const accountFields: INodeProperties[] = [
 		default: '',
 		placeholder: 'e.g. https://example.com/auth/success',
 		description:
-			"The page of your app the user returns to after signing in, with userId and secret added to its query string for Create Session. Its hostname must be one of the project's platforms.",
+			"The page of your app the user returns to after signing in, with tokenId and secret added to its query string for Create Session. Its hostname must be one of the project's platforms.",
 		displayOptions: {
 			show: {
 				resource: ['account'],
@@ -1110,7 +1151,7 @@ export const accountFields: INodeProperties[] = [
 				default: '',
 				placeholder: 'e.g. https://example.com/sign-in',
 				description:
-					"The page of your app the emailed link opens, with the user ID and secret added to its query string. Its hostname must be one of the project's platforms. Leave empty to use Appwrite's own page.",
+					"The page of your app the emailed link opens, with the token ID and secret added to its query string for Create Session. Its hostname must be one of the project's platforms. Leave empty to use Appwrite's own page.",
 			},
 			SECURITY_PHRASE_OPTION,
 		],

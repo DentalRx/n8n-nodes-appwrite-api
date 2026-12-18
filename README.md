@@ -95,11 +95,11 @@ Row data can be entered field by field (numbers, booleans and JSON are typed aut
 
 ### Messaging
 
-| Resource     | Operations                                                                                                                                          |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Message**  | Create/Update Email, Create/Update SMS, Create/Update Push, Delete, Get, Get Many, Get Many Targets                                                 |
-| **Topic**    | Create, Delete, Get, Get Many, Update, Subscribers (create, get, get many, delete)                                                                  |
-| **Provider** | Create, Delete, Get, Get Many, Update. Amazon SES, APNs, Appwrite, FCM, Mailgun, MSG91, Resend, SendGrid, SMTP, Telesign, Textmagic, Twilio, Vonage |
+| Resource     | Operations                                                                                                                                                                |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Message**  | Create/Update Email, Create/Update SMS, Create/Update Push, Delete, Get, Get Many, Get Many Targets                                                                       |
+| **Topic**    | Create, Delete, Get, Get Many, Update, Subscribers (create, get, get many, delete)                                                                                        |
+| **Provider** | Create, Delete, Get, Get Many, Update. Amazon SES, APNs, Appwrite, Bird (email and SMS), FCM, Mailgun, MSG91, Resend, SendGrid, SMTP, Telesign, Textmagic, Twilio, Vonage |
 
 ### Project administration
 
@@ -108,7 +108,7 @@ Row data can be entered field by field (numbers, booleans and JSON are typed aut
 | **Project**           | Get, Delete, Update Labels, Update Auth Method, Update Service, Update Protocol, Update SMTP, Send Test Email, Update OAuth2 Server, Policies (16 security policies) |
 | **API Key**           | Create Ephemeral Key, Delete, Get, Get Many, Update                                                                                                                  |
 | **Platform**          | Create, Delete, Get, Get Many, Update (web, Apple, Android, Windows, Linux)                                                                                          |
-| **OAuth2 Provider**   | Get, Get Many, Update (48 sign-in providers, each with its own settings)                                                                                             |
+| **OAuth2 Provider**   | Get, Get Many, Update (68 sign-in providers, each with its own settings)                                                                                             |
 | **Project Variable**  | Create, Delete, Get, Get Many, Update                                                                                                                                |
 | **Mock Phone Number** | Create, Delete, Get, Get Many, Update                                                                                                                                |
 | **Email Template**    | Get, Get Many, Update                                                                                                                                                |
