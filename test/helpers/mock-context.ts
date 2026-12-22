@@ -290,6 +290,10 @@ export function createLoadOptionsContext(
 	const credentialTypes: Array<string | undefined> = [];
 	const respond: Responder = options.respond ?? (() => ({}));
 	const current = options.current ?? {};
+	// n8n checks which credential the node shows against the parameters the
+	// editor sends, which include every default (Resource among them). The tests
+	// give only the parameters a picker reads, so fill in the rest here.
+	const resolved = resolveParameters(current);
 	const send = async (request: IHttpRequestOptions, credentialType?: string): Promise<unknown> => {
 		requests.push(request);
 		withApiKey.push(credentialType !== undefined);
@@ -299,7 +303,7 @@ export function createLoadOptionsContext(
 
 	const context = {
 		getNode: () => testNode,
-		getCredentials: async (type: string) => credentialFor(type, current, options.credentials),
+		getCredentials: async (type: string) => credentialFor(type, resolved, options.credentials),
 		getCurrentNodeParameter: (name: string, parameterOptions?: { extractValue?: boolean }) =>
 			parameterOptions?.extractValue
 				? extractLocatorValue(name, current[name], current)
@@ -309,7 +313,7 @@ export function createLoadOptionsContext(
 				credentialType: string,
 				request: IHttpRequestOptions,
 			) => {
-				credentialFor(credentialType, current, options.credentials);
+				credentialFor(credentialType, resolved, options.credentials);
 				return await send(request, credentialType);
 			},
 			httpRequest: async (request: IHttpRequestOptions) => await send(request),

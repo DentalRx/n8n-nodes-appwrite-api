@@ -7,7 +7,6 @@ import type {
 } from 'n8n-workflow';
 import { NodeApiError, NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
 
-import { ORGANIZATION_RESOURCES } from './helpers/organization';
 import { listSearch, loadOptions } from './methods';
 import { getExecutor, properties } from './resources';
 
@@ -29,17 +28,70 @@ export class Appwrite implements INodeType {
 		usableAsTool: true,
 		// The organization-level resources authenticate with an organization API
 		// key instead of the project's, so each credential shows (and is
-		// required) only for the resources that use it.
+		// required) only for the resources that use it. n8n's linter must be able
+		// to read that no resource shows both, so every resource is spelled out
+		// here: a new resource has to be added to one of the two lists.
 		credentials: [
 			{
 				name: 'appwriteApi',
 				required: true,
-				displayOptions: { hide: { resource: ORGANIZATION_RESOURCES } },
+				displayOptions: {
+					show: {
+						resource: [
+							'account',
+							'activity',
+							'advisor',
+							'apiKey',
+							'app',
+							'avatar',
+							'backup',
+							'bucket',
+							'column',
+							'database',
+							'dedicatedDatabase',
+							'documentsDbCollection',
+							'documentsDbDatabase',
+							'documentsDbDocument',
+							'emailTemplate',
+							'embedding',
+							'execution',
+							'file',
+							'function',
+							'graphql',
+							'health',
+							'index',
+							'locale',
+							'message',
+							'mockPhone',
+							'oauth2Provider',
+							'oauth2Server',
+							'platform',
+							'presence',
+							'project',
+							'projectVariable',
+							'provider',
+							'proxyRule',
+							'row',
+							'site',
+							'table',
+							'team',
+							'token',
+							'topic',
+							'transaction',
+							'user',
+							'vectorsDbCollection',
+							'vectorsDbDatabase',
+							'vectorsDbDocument',
+							'wafRule',
+							'webhook',
+						],
+					},
+				},
 			},
 			{
 				name: 'appwriteOrganizationApi',
 				required: true,
-				displayOptions: { show: { resource: ORGANIZATION_RESOURCES } },
+				displayOptions: { show: { resource: ['domain', 'organization', 'organizationProject'] } },
 			},
 		],
 		properties,
