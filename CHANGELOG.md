@@ -2,7 +2,15 @@
 
 All notable changes to this project will be documented in this file. Dates are displayed in UTC.
 
+#### [0.1.4](https://github.com/DentalRx/n8n-nodes-appwrite-api/compare/0.1.3...0.1.4)
+
+> 22 December 2026
+
+- Fix the single-credential error from n8n's 0.1.3 review [`#24`](https://github.com/DentalRx/n8n-nodes-appwrite-api/pull/24)
+
 #### [0.1.3](https://github.com/DentalRx/n8n-nodes-appwrite-api/compare/0.1.2...0.1.3)
+
+> 18 December 2026
 
 - Appwrite spec update: 2.7.0 → 2.7.2 [`#22`](https://github.com/DentalRx/n8n-nodes-appwrite-api/pull/22)
 - Appwrite spec update: 2.6.2 → 2.7.0 [`#21`](https://github.com/DentalRx/n8n-nodes-appwrite-api/pull/21)
