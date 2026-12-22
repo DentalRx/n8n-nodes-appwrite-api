@@ -99,7 +99,13 @@ describe('node metadata', () => {
 			{
 				name: project.name,
 				required: true,
-				displayOptions: { hide: { resource: ORGANIZATION_RESOURCES } },
+				displayOptions: {
+					show: {
+						resource: expect.arrayContaining(
+							resources.filter((resource) => !ORGANIZATION_RESOURCES.includes(resource)),
+						),
+					},
+				},
 			},
 			{
 				name: organization.name,
@@ -131,6 +137,15 @@ describe('node metadata', () => {
 				ORGANIZATION_RESOURCES.includes(resource) ? 'appwriteOrganizationApi' : 'appwriteApi',
 			]);
 		}
+	});
+
+	it('lists every resource under one credential only, in show conditions the n8n linter can compare', () => {
+		const lists = (description.credentials ?? []).map((credential) => {
+			expect(Object.keys(credential.displayOptions ?? {})).toEqual(['show']);
+			return (credential.displayOptions?.show?.resource ?? []) as string[];
+		});
+		expect(lists).toHaveLength(2);
+		expect(lists.flat().sort()).toEqual([...resources].sort());
 	});
 
 	it('defaults the resource selector to one of its options', () => {
