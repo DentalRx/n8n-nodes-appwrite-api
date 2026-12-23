@@ -249,9 +249,27 @@ describe('Account operations that sign users in or email them secrets', () => {
 	});
 
 	it.each([
+		['createSession', '/account/sessions/token', {}],
+		[
+			'completeRecovery',
+			'/account/recovery/otp',
+			{ accountEmailMethod: 'code', password: 'new-password-1' },
+		],
+	])('send %s saved before Token ID existed exactly as before', async (operation, path, extra) => {
+		const { requests } = await run({ operation, userId: USER, accountSecret: 's3cret', ...extra });
+
+		expect(requests[0].url).toBe(`${BASE_URL}${path}`);
+		expect(requests[0].body).toEqual({
+			userId: 'user-1',
+			secret: 's3cret',
+			...('password' in extra ? { password: extra.password } : {}),
+		});
+	});
+
+	it.each([
 		['createSession', {}],
 		['completeRecovery', { accountEmailMethod: 'code', password: 'new-password-1' }],
-	])('refuse %s with a blank token ID', async (operation, parameters) => {
+	])('refuse %s with neither a token ID nor a user', async (operation, parameters) => {
 		const { context, requests } = createExecuteContext({
 			parameters: {
 				resource: 'account',
@@ -264,32 +282,39 @@ describe('Account operations that sign users in or email them secrets', () => {
 
 		const failure = await node.execute.call(context).catch((error: unknown) => error);
 		expect(failure).toBeInstanceOf(NodeOperationError);
-		expect((failure as NodeOperationError).message).toBe("The 'Token ID' parameter is empty");
+		expect((failure as NodeOperationError).message).toBe("Enter a 'Token ID' or a 'User'");
 		expect(requests).toHaveLength(0);
 	});
 
-	it('ask for the token ID only where Appwrite takes one instead of the user', () => {
-		const shownFor = (name: string) =>
+	it('offer Token ID beside an optional User only where Appwrite takes either', () => {
+		const fieldsFor = (name: string) =>
 			node.description.properties
 				.filter(
 					(property) =>
 						property.name === name &&
 						(property.displayOptions?.show?.resource as string[]).includes('account'),
 				)
-				.map((property) => property.displayOptions?.show);
-
-		expect(shownFor('accountTokenId')).toEqual([
+				.map((property) => ({
+					required: property.required === true,
+					show: property.displayOptions?.show,
+				}));
+		const either = [
 			{ resource: ['account'], operation: ['createSession'] },
 			{ resource: ['account'], operation: ['completeRecovery'], accountEmailMethod: ['code'] },
-		]);
-		expect(shownFor('userId')).toContainEqual({
-			resource: ['account'],
-			operation: ['completeRecovery'],
-			accountEmailMethod: ['link'],
+		];
+
+		expect(fieldsFor('accountTokenId')).toEqual(either.map((show) => ({ required: false, show })));
+		for (const show of either) {
+			expect(fieldsFor('userId')).toContainEqual({ required: false, show });
+		}
+		expect(fieldsFor('userId')).toContainEqual({
+			required: true,
+			show: {
+				resource: ['account'],
+				operation: ['completeRecovery'],
+				accountEmailMethod: ['link'],
+			},
 		});
-		expect(
-			shownFor('userId').some((show) => (show?.operation as string[]).includes('createSession')),
-		).toBe(false);
 	});
 
 	it('let an ID token sign-in link the identity to a signed-in user instead', async () => {

@@ -168,8 +168,7 @@ export const accountOperations: INodeProperties[] = [
 			{
 				name: 'Complete Password Recovery',
 				value: 'completeRecovery',
-				description:
-					'Set a new password with the secret from the recovery email: the user ID with a link, or the token ID with a code',
+				description: 'Set a new password with the secret from the recovery email',
 				action: 'Complete account password recovery',
 			},
 			{
@@ -260,7 +259,7 @@ export const accountOperations: INodeProperties[] = [
 			{
 				name: 'Create Session',
 				value: 'createSession',
-				description: 'Exchange the token ID and secret of a sign-in token for a session',
+				description: 'Exchange the secret of a sign-in token for a session',
 				action: 'Create account session',
 			},
 			{
@@ -543,16 +542,17 @@ export const accountFields: INodeProperties[] = [
 			description: 'The user the recovery link was sent to. The link carries it as userId.',
 		},
 	),
+	// Appwrite 2.8 names the token a secret belongs to, where older versions name
+	// its user. Either field will do, so neither is required on its own.
 	{
 		displayName: 'Token ID',
 		name: 'accountTokenId',
 		type: 'string',
 		typeOptions: { password: true },
-		required: true,
 		default: '',
 		placeholder: 'e.g. 6650f1a2003e4b5c6d7e',
 		description:
-			'The ID of the token the secret belongs to: the ID Create Email Token or Create Phone Token returned, or the tokenId query parameter a magic URL or OAuth2 sign-in adds to your page',
+			'The ID of the token the secret belongs to: the ID Create Email Token or Create Phone Token returned, or the tokenId query parameter a magic URL or OAuth2 sign-in adds to your page. Use it on Appwrite 2.8 or newer. Leave empty to use User instead.',
 		displayOptions: {
 			show: {
 				resource: ['account'],
@@ -565,11 +565,10 @@ export const accountFields: INodeProperties[] = [
 		name: 'accountTokenId',
 		type: 'string',
 		typeOptions: { password: true },
-		required: true,
 		default: '',
 		placeholder: 'e.g. 6650f1a2003e4b5c6d7e',
 		description:
-			'The ID of the recovery token that Create Password Recovery with method Code returned',
+			'The ID of the recovery token that Create Password Recovery with method Code returned. Use it on Appwrite 2.8 or newer. Leave empty to use User instead.',
 		displayOptions: {
 			show: {
 				resource: ['account'],
@@ -578,6 +577,29 @@ export const accountFields: INodeProperties[] = [
 			},
 		},
 	},
+	userLocator(
+		{
+			resource: ['account'],
+			operation: ['createSession'],
+		},
+		{
+			required: false,
+			description:
+				'The user the secret was sent to, for Appwrite older than 2.8. Ignored when Token ID is set.',
+		},
+	),
+	userLocator(
+		{
+			resource: ['account'],
+			operation: ['completeRecovery'],
+			accountEmailMethod: ['code'],
+		},
+		{
+			required: false,
+			description:
+				'The user the recovery code was sent to, for Appwrite older than 2.8. Ignored when Token ID is set.',
+		},
+	),
 	{
 		displayName: 'Secret',
 		name: 'accountSecret',
@@ -848,7 +870,7 @@ export const accountFields: INodeProperties[] = [
 		default: '',
 		placeholder: 'e.g. https://example.com/auth/success',
 		description:
-			"The page of your app the user returns to after signing in, with tokenId and secret added to its query string for Create Session. Its hostname must be one of the project's platforms.",
+			"The page of your app the user returns to after signing in, with tokenId (userId before Appwrite 2.8) and secret added to its query string for Create Session. Its hostname must be one of the project's platforms.",
 		displayOptions: {
 			show: {
 				resource: ['account'],
@@ -1151,7 +1173,7 @@ export const accountFields: INodeProperties[] = [
 				default: '',
 				placeholder: 'e.g. https://example.com/sign-in',
 				description:
-					"The page of your app the emailed link opens, with the token ID and secret added to its query string for Create Session. Its hostname must be one of the project's platforms. Leave empty to use Appwrite's own page.",
+					"The page of your app the emailed link opens, with tokenId (userId before Appwrite 2.8) and secret added to its query string for Create Session. Its hostname must be one of the project's platforms. Leave empty to use Appwrite's own page.",
 			},
 			SECURITY_PHRASE_OPTION,
 		],

@@ -184,6 +184,7 @@ User-authenticated requests carry the project ID and the user's JWT or session, 
 - **n8n**: 1.85 or newer, including 2.x. The node uses `NodeConnectionTypes`, which n8n-workflow exports from 1.83.0 onwards. Tested end to end in n8n 2.40.
 - **Node.js**: whatever your n8n version requires (current n8n 2.x releases need Node.js 24).
 - **Appwrite**: Appwrite Cloud and self-hosted Appwrite 1.8 or newer (TablesDB). Each resource works on the Appwrite versions that have its API: DocumentsDB, VectorsDB, dedicated databases, Sites, webhooks, the Project and App APIs and the other services added in Appwrite 1.9 to 2.3 need a server that has them, and some (Backups, Activity, Advisor, dedicated databases) are Appwrite Cloud features. Health is served to API keys with the `health.read` scope although Appwrite 1.9 dropped it from its SDKs. Account consents are an Appwrite Cloud feature: self-hosted Appwrite 2.3 answers them with a 404.
+- **Appwrite 2.8 sign-in tokens**: Appwrite 2.8 identifies a sign-in token or a recovery code by its token ID instead of the user ID. For **Account → Create Session** and **Account → Complete Password Recovery** (method Code), fill in **Token ID** on 2.8 or newer, or **User** on older versions. Workflows saved with User keep sending it. If a workflow reads `userId` from a magic URL or OAuth2 redirect, read `tokenId` into Token ID instead once your server runs 2.8, because the redirect now carries that.
 - If you still run an Appwrite version without TablesDB (older than 1.8), use a legacy community node instead.
 
 ## Usage

@@ -35,9 +35,23 @@ const BROWSER_URL_OPERATIONS: Record<string, string[]> = {
 	oauth2Server: ['getAuthorizationUrl'],
 };
 
+/**
+ * Fields that take the place of another when filled in. To follow the other
+ * field's value into the request, its case must leave this one empty.
+ */
+const TAKES_PRECEDENCE_OVER: Record<string, string> = { accountTokenId: 'userId' };
+
+function parametersOf(smokeCase: SmokeCase): SmokeCase['parameters'] {
+	const parameters = { ...smokeCase.parameters };
+	for (const [name, other] of Object.entries(TAKES_PRECEDENCE_OVER)) {
+		if (name in parameters && smokeCase.expectInPath === `${other}Url`) parameters[name] = '';
+	}
+	return parameters;
+}
+
 async function runCase(smokeCase: SmokeCase): Promise<void> {
 	const { context, requests } = createExecuteContext({
-		parameters: smokeCase.parameters,
+		parameters: parametersOf(smokeCase),
 		respond: universalResponse,
 		binary: BINARY,
 	});

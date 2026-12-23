@@ -10,6 +10,7 @@ import {
 	buildQueries,
 	fetchAllPages,
 	getCollectionParameter,
+	getOptionalResourceId,
 	getResourceId,
 	getStringParameter,
 	parseJsonParameter,
@@ -229,9 +230,24 @@ export async function executeAccountOperation(
 	const consentTokenPath = (id: string, tokenId: string): string =>
 		`${consentPath(id)}/tokens/${encodeURIComponent(tokenId)}`;
 
-	// The user a secret was sent to, or the token it belongs to, and the secret itself.
+	// The user a secret was sent to, and the secret itself.
 	const userId = (): string => getResourceId.call(this, 'userId', i, 'user', 'User');
-	const accountTokenId = (): string => requiredId('accountTokenId', 'Token ID');
+	/**
+	 * What a sign-in token or recovery code is identified by. Appwrite 2.8 takes
+	 * the token's ID; older versions take the user's, which is also what
+	 * workflows saved before the Token ID field existed hold.
+	 */
+	const tokenOwner = (): IDataObject => {
+		const tokenId = String(this.getNodeParameter('accountTokenId', i, '') ?? '').trim();
+		if (tokenId !== '') return { tokenId };
+		const user = getOptionalResourceId.call(this, 'userId', i, 'user');
+		if (user !== '') return { userId: user };
+		throw new NodeOperationError(this.getNode(), "Enter a 'Token ID' or a 'User'", {
+			description:
+				'Appwrite 2.8 or newer identifies the secret by its token ID, older versions by the user. If you use an expression, check that it finds a value.',
+			itemIndex: i,
+		});
+	};
 	const secret = (): string => getStringParameter.call(this, 'accountSecret', i);
 
 	const byCode = (): boolean =>
@@ -279,10 +295,9 @@ export async function executeAccountOperation(
 
 	if (operation === 'completeRecovery') {
 		const password = getStringParameter.call(this, 'password', i);
-		// A recovery code names its token; a recovery link names its user.
 		const response = byCode()
 			? await withApiKey('PUT', '/account/recovery/otp', {
-					body: { tokenId: accountTokenId(), secret: secret(), password },
+					body: { ...tokenOwner(), secret: secret(), password },
 				})
 			: await withApiKey('PUT', '/account/recovery', {
 					body: { userId: userId(), secret: secret(), password },
@@ -427,7 +442,7 @@ export async function executeAccountOperation(
 
 	if (operation === 'createSession') {
 		const response = await withApiKey('POST', '/account/sessions/token', {
-			body: { tokenId: accountTokenId(), secret: secret() },
+			body: { ...tokenOwner(), secret: secret() },
 		});
 		return toItems(response, i);
 	}
