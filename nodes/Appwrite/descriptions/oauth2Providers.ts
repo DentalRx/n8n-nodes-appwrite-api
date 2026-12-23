@@ -257,6 +257,7 @@ export const OAUTH2_PROVIDERS: OAuth2Provider[] = [
 		],
 	},
 	standard('appwrite', 'Appwrite'),
+	standard('atlassian', 'Atlassian'),
 	{
 		value: 'auth0',
 		name: 'Auth0',
@@ -277,9 +278,25 @@ export const OAUTH2_PROVIDERS: OAuth2Provider[] = [
 		],
 	},
 	standard('autodesk', 'Autodesk'),
+	standard('bird', 'Bird'),
 	standard('bitbucket', 'Bitbucket', ['key', 'Key'], ['secret', 'Secret']),
 	standard('bitly', 'Bitly'),
 	standard('box', 'Box'),
+	{
+		value: 'clerk',
+		name: 'Clerk',
+		fields: [
+			...credentials('Clerk'),
+			text(
+				'oauth2Domain',
+				'endpoint',
+				'Domain',
+				'The Frontend API domain of your Clerk instance, without https://',
+				'e.g. clerk.example.com',
+			),
+			enabled('Clerk'),
+		],
+	},
 	standard('cloudflare', 'Cloudflare'),
 	standard('dailymotion', 'Dailymotion', ['apiKey', 'API Key'], ['apiSecret', 'API Secret']),
 	withPrompt(standard('discord', 'Discord'), [CONSENT, NONE]),
@@ -333,6 +350,7 @@ export const OAUTH2_PROVIDERS: OAuth2Provider[] = [
 		],
 	},
 	standard('huggingface', 'Hugging Face'),
+	standard('instagram', 'Instagram'),
 	withPrompt(
 		standard(
 			'kakao',
@@ -363,6 +381,8 @@ export const OAUTH2_PROVIDERS: OAuth2Provider[] = [
 		],
 	},
 	standard('kick', 'Kick'),
+	standard('line', 'LINE'),
+	standard('linear', 'Linear'),
 	standard(
 		'linkedin',
 		'LinkedIn',
@@ -390,6 +410,7 @@ export const OAUTH2_PROVIDERS: OAuth2Provider[] = [
 		],
 	},
 	standard('naver', 'Naver'),
+	standard('netlify', 'Netlify'),
 	standard(
 		'notion',
 		'Notion',
@@ -468,6 +489,7 @@ export const OAUTH2_PROVIDERS: OAuth2Provider[] = [
 			enabled('Okta'),
 		],
 	},
+	standard('patreon', 'Patreon'),
 	standard('paypal', 'PayPal', ['clientId', 'Client ID'], ['secretKey', 'Secret Key']),
 	standard(
 		'paypalSandbox',
@@ -476,7 +498,10 @@ export const OAUTH2_PROVIDERS: OAuth2Provider[] = [
 		['secretKey', 'Secret Key'],
 	),
 	standard('podio', 'Podio'),
+	standard('railway', 'Railway'),
+	standard('reddit', 'Reddit'),
 	standard('resend', 'Resend'),
+	standard('roblox', 'Roblox'),
 	withPrompt(
 		standard(
 			'salesforce',
@@ -488,7 +513,9 @@ export const OAUTH2_PROVIDERS: OAuth2Provider[] = [
 	),
 	standard('slack', 'Slack'),
 	standard('spotify', 'Spotify'),
+	standard('strava', 'Strava'),
 	standard('stripe', 'Stripe', ['clientId', 'Client ID'], ['apiSecretKey', 'API Secret Key']),
+	standard('supabase', 'Supabase'),
 	standard('tiktok', 'TikTok', ['clientId', 'Client Key']),
 	standard(
 		'tradeshift',
@@ -503,8 +530,10 @@ export const OAUTH2_PROVIDERS: OAuth2Provider[] = [
 		['oauth2ClientSecret', 'OAuth2 Client Secret'],
 	),
 	standard('twitch', 'Twitch'),
+	standard('vercel', 'Vercel'),
 	standard('vipps', 'Vipps MobilePay'),
 	standard('vippsSandbox', 'Vipps MobilePay Sandbox'),
+	standard('vk', 'VK'),
 	standard('webflow', 'Webflow'),
 	standard('wordpress', 'WordPress'),
 	standard('workos', 'WorkOS'),

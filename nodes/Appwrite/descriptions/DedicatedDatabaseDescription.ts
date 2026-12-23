@@ -558,21 +558,6 @@ const UPDATE_ONLY_SETTINGS = [
 	'status',
 ];
 
-/** Pooler overrides that fall back to a default proportional to the database when left empty. */
-const poolerQuantity = (
-	displayName: string,
-	name: string,
-	placeholder: string,
-	description: string,
-): INodeProperties => ({
-	displayName,
-	name,
-	type: 'string',
-	default: '',
-	placeholder,
-	description,
-});
-
 export const dedicatedDatabaseFields: INodeProperties[] = [
 	...engineProperties(),
 	resourceLocator(
@@ -1271,18 +1256,6 @@ export const dedicatedDatabaseFields: INodeProperties[] = [
 		default: {},
 		displayOptions: { show: show(['updatePooler']) },
 		options: [
-			poolerQuantity(
-				'CPU Limit',
-				'poolerCpuLimit',
-				'e.g. 500m',
-				'The CPU limit of the pooler, as a Kubernetes quantity. Changing it restarts the database. Leave empty for the default: 10% of the database CPU, at least 200m.',
-			),
-			poolerQuantity(
-				'CPU Request',
-				'poolerCpuRequest',
-				'e.g. 250m',
-				'The CPU reserved for the pooler, as a Kubernetes quantity. Leave empty for the default: 5% of the database CPU, at least 100m.',
-			),
 			{
 				displayName: 'Default Pool Size',
 				name: 'defaultPoolSize',
@@ -1301,18 +1274,6 @@ export const dedicatedDatabaseFields: INodeProperties[] = [
 					"The most client connections the pooler accepts. PostgreSQL's pooler has no such limit.",
 				displayOptions: { show: { '/databaseEngine': ['mysql'] } },
 			},
-			poolerQuantity(
-				'Memory Limit',
-				'poolerMemoryLimit',
-				'e.g. 256Mi',
-				'The memory limit of the pooler, as a Kubernetes quantity. Changing it restarts the database. Leave empty for the default: 15% of the database memory, at least 128Mi.',
-			),
-			poolerQuantity(
-				'Memory Request',
-				'poolerMemoryRequest',
-				'e.g. 128Mi',
-				'The memory reserved for the pooler, as a Kubernetes quantity. Leave empty for the default: 7.5% of the database memory, at least 64Mi.',
-			),
 			{
 				displayName: 'Mode',
 				name: 'mode',

@@ -1,4 +1,4 @@
-import type { IDataObject, INodeParameters } from 'n8n-workflow';
+import type { IDataObject, INodeParameters, INodeProperties } from 'n8n-workflow';
 import { NodeOperationError } from 'n8n-workflow';
 import { describe, expect, it } from 'vitest';
 
@@ -7,6 +7,7 @@ import {
 	getInstalledPostgresqlExtensions,
 } from '../nodes/Appwrite/methods/loadOptions';
 import { searchDedicatedDatabases } from '../nodes/Appwrite/methods/listSearch';
+import api from './fixtures/appwrite-api.json';
 import type { Responder } from './helpers/mock-context';
 import {
 	BASE_URL,
@@ -14,6 +15,8 @@ import {
 	createLoadOptionsContext,
 	node,
 } from './helpers/mock-context';
+
+const operations = api.operations as Record<string, { body: Record<string, unknown> }>;
 
 /** Run one Dedicated Database operation and return its requests and output items. */
 async function run(parameters: INodeParameters, respond: Responder = () => ({})) {
@@ -248,19 +251,47 @@ describe('Dedicated Database › request shaping', () => {
 		expect(requests[0].body).toEqual({ status: 'paused', sqlApiAllowedStatements: ['SELECT'] });
 	});
 
-	it('resets an emptied pooler override to its default', async () => {
+	it('updates only the pooler settings that were set', async () => {
 		const { requests } = await run({
 			operation: 'updatePooler',
 			databaseEngine: 'mysql',
 			dedicatedDatabaseId: 'orders',
-			updateFields: { mode: 'session', poolerCpuLimit: '', poolerMemoryLimit: '512Mi' },
+			updateFields: { mode: 'session', readWriteSplitting: false },
 		});
+		expect(requests[0].method).toBe('PATCH');
 		expect(requests[0].url).toBe(`${BASE_URL}/mysql/orders/pooler`);
-		expect(requests[0].body).toEqual({
-			mode: 'session',
-			poolerCpuLimit: null,
-			poolerMemoryLimit: '512Mi',
+		expect(requests[0].body).toEqual({ mode: 'session', readWriteSplitting: false });
+	});
+
+	it('drops the pooler CPU and memory overrides Appwrite 2.8 removed', async () => {
+		// A workflow saved before 2.8 may still hold them in Update Fields.
+		const { requests } = await run({
+			operation: 'updatePooler',
+			databaseEngine: 'postgresql',
+			dedicatedDatabaseId: 'orders',
+			updateFields: {
+				defaultPoolSize: 30,
+				poolerCpuLimit: '500m',
+				poolerCpuRequest: '',
+				poolerMemoryLimit: '512Mi',
+				poolerMemoryRequest: '128Mi',
+			},
 		});
+		expect(requests[0].url).toBe(`${BASE_URL}/postgresql/orders/pooler`);
+		expect(requests[0].body).toEqual({ defaultPoolSize: 30 });
+	});
+
+	it('offers only the pooler settings the API accepts', () => {
+		const pooler = node.description.properties.find(
+			(property) =>
+				property.name === 'updateFields' &&
+				property.displayOptions?.show?.resource?.includes('dedicatedDatabase') &&
+				property.displayOptions?.show?.operation?.includes('updatePooler'),
+		);
+		const names = (pooler?.options as INodeProperties[]).map((option) => option.name).sort();
+		const specKeys = (key: string) => Object.keys(operations[key].body).sort();
+		expect(names).toEqual(specKeys('PATCH /postgresql/{databaseId}/pooler'));
+		expect(names).toEqual(specKeys('PATCH /mysql/{databaseId}/pooler'));
 	});
 
 	it('restores from a backup or to a point in time', async () => {

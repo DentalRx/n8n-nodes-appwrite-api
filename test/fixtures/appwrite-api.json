@@ -1,6 +1,6 @@
 {
 	"source": "https://github.com/appwrite/specs",
-	"version": "2.7.2",
+	"version": "2.8.1",
 	"operations": {
 		"DELETE /account/consents/{consentId}": {
 			"id": "accountDeleteConsent",
@@ -116,6 +116,30 @@
 				}
 			]
 		},
+		"DELETE /analytics/properties/{propertyId}/annotations/{annotationId}": {
+			"id": "analyticsDeleteAnnotation",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "analyticsDeleteAnnotation",
+					"required": []
+				}
+			]
+		},
+		"DELETE /analytics/properties/{propertyId}/goals/{goalId}": {
+			"id": "analyticsDeleteGoal",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "analyticsDeleteGoal",
+					"required": []
+				}
+			]
+		},
 		"DELETE /apps/{appId}": {
 			"id": "appsDelete",
 			"query": {},
@@ -178,12 +202,26 @@
 		},
 		"DELETE /avatars/photo": {
 			"id": "avatarsDeletePhoto",
-			"query": {},
+			"query": {
+				"userId": null
+			},
 			"body": {},
 			"bodyTypes": {},
 			"variants": [
 				{
 					"name": "avatarsDeletePhoto",
+					"required": []
+				}
+			]
+		},
+		"DELETE /avatars/teams/{teamId}/photo": {
+			"id": "avatarsDeleteTeamPhoto",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "avatarsDeleteTeamPhoto",
 					"required": []
 				}
 			]
@@ -637,6 +675,18 @@
 				}
 			]
 		},
+		"DELETE /organization/escalations/{escalationId}": {
+			"id": "organizationDeleteEscalation",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "organizationDeleteEscalation",
+					"required": []
+				}
+			]
+		},
 		"DELETE /organization/installations/{installationId}": {
 			"id": "organizationDeleteInstallation",
 			"query": {},
@@ -853,6 +903,18 @@
 				}
 			]
 		},
+		"DELETE /project/videos/profiles/{profileId}": {
+			"id": "projectDeleteVideoProfile",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "projectDeleteVideoProfile",
+					"required": []
+				}
+			]
+		},
 		"DELETE /proxy/rules/{ruleId}": {
 			"id": "proxyDeleteRule",
 			"query": {},
@@ -873,6 +935,46 @@
 			"variants": [
 				{
 					"name": "advisorDeleteReport",
+					"required": []
+				}
+			]
+		},
+		"DELETE /sandboxes/{sandboxId}": {
+			"id": "sandboxesDelete",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "sandboxesDelete",
+					"required": []
+				}
+			]
+		},
+		"DELETE /sandboxes/{sandboxId}/files": {
+			"id": "sandboxesDeleteFile",
+			"query": {
+				"path": null
+			},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "sandboxesDeleteFile",
+					"required": [
+						"path"
+					]
+				}
+			]
+		},
+		"DELETE /sandboxes/{sandboxId}/processes/{processId}": {
+			"id": "sandboxesDeleteProcess",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "sandboxesDeleteProcess",
 					"required": []
 				}
 			]
@@ -1086,6 +1188,30 @@
 				}
 			]
 		},
+		"DELETE /teams/{teamId}/sso/domains/{domainId}": {
+			"id": "teamsDeleteSSODomain",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "teamsDeleteSSODomain",
+					"required": []
+				}
+			]
+		},
+		"DELETE /teams/{teamId}/sso/providers/{providerId}": {
+			"id": "teamsDeleteSSOProvider",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "teamsDeleteSSOProvider",
+					"required": []
+				}
+			]
+		},
 		"DELETE /tokens/{tokenId}": {
 			"id": "tokensDelete",
 			"query": {},
@@ -1259,6 +1385,42 @@
 			"variants": [
 				{
 					"name": "vectorsDBDeleteTransaction",
+					"required": []
+				}
+			]
+		},
+		"DELETE /videos/{videoId}": {
+			"id": "videosDelete",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "videosDelete",
+					"required": []
+				}
+			]
+		},
+		"DELETE /videos/{videoId}/captions/{captionId}": {
+			"id": "videosDeleteCaption",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "videosDeleteCaption",
+					"required": []
+				}
+			]
+		},
+		"DELETE /videos/{videoId}/renditions/{renditionId}": {
+			"id": "videosDeleteRendition",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "videosDeleteRendition",
 					"required": []
 				}
 			]
@@ -1591,6 +1753,61 @@
 				}
 			]
 		},
+		"GET /analytics/properties/{propertyId}/annotations": {
+			"id": "analyticsListAnnotations",
+			"query": {
+				"queries": null,
+				"total": null
+			},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "analyticsListAnnotations",
+					"required": []
+				}
+			]
+		},
+		"GET /analytics/properties/{propertyId}/annotations/{annotationId}": {
+			"id": "analyticsGetAnnotation",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "analyticsGetAnnotation",
+					"required": []
+				}
+			]
+		},
+		"GET /analytics/properties/{propertyId}/goals": {
+			"id": "analyticsListGoals",
+			"query": {
+				"queries": null,
+				"search": null,
+				"total": null
+			},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "analyticsListGoals",
+					"required": []
+				}
+			]
+		},
+		"GET /analytics/properties/{propertyId}/goals/{goalId}": {
+			"id": "analyticsGetGoal",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "analyticsGetGoal",
+					"required": []
+				}
+			]
+		},
 		"GET /analytics/properties/{propertyId}/metrics": {
 			"id": "analyticsListMetrics",
 			"query": {
@@ -1627,9 +1844,11 @@
 					"botCategory",
 					"userId",
 					"eventName",
-					"props"
+					"props",
+					"goal"
 				],
 				"propKey": null,
+				"goalId": null,
 				"dateRange": null,
 				"startAt": null,
 				"endAt": null,
@@ -1749,6 +1968,24 @@
 			"variants": [
 				{
 					"name": "appsGetSecret",
+					"required": []
+				}
+			]
+		},
+		"GET /apps/{appId}/usage": {
+			"id": "appsGetUsage",
+			"query": {
+				"range": [
+					"24h",
+					"30d",
+					"90d"
+				]
+			},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "appsGetUsage",
 					"required": []
 				}
 			]
@@ -2401,6 +2638,23 @@
 					"required": [
 						"url"
 					]
+				}
+			]
+		},
+		"GET /avatars/teams/{teamId}/photo": {
+			"id": "avatarsGetTeamPhoto",
+			"query": {
+				"width": null,
+				"height": null,
+				"quality": null,
+				"output": null
+			},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "avatarsGetTeamPhoto",
+					"required": []
 				}
 			]
 		},
@@ -3325,6 +3579,41 @@
 				}
 			]
 		},
+		"GET /logs": {
+			"id": "logsList",
+			"query": {
+				"resourceType": null,
+				"resourceId": null,
+				"queries": null,
+				"total": null
+			},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "logsList",
+					"required": []
+				}
+			]
+		},
+		"GET /logs/{logId}": {
+			"id": "logsGet",
+			"query": {
+				"resourceType": null,
+				"resourceId": null
+			},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "logsGet",
+					"required": [
+						"resourceId",
+						"resourceType"
+					]
+				}
+			]
+		},
 		"GET /messaging/messages": {
 			"id": "messagingListMessages",
 			"query": {
@@ -4084,6 +4373,33 @@
 				}
 			]
 		},
+		"GET /organization/escalations": {
+			"id": "organizationListEscalations",
+			"query": {
+				"queries": null,
+				"total": null
+			},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "organizationListEscalations",
+					"required": []
+				}
+			]
+		},
+		"GET /organization/escalations/{escalationId}": {
+			"id": "organizationGetEscalation",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "organizationGetEscalation",
+					"required": []
+				}
+			]
+		},
 		"GET /organization/installations": {
 			"id": "organizationListInstallations",
 			"query": {
@@ -4818,6 +5134,33 @@
 				}
 			]
 		},
+		"GET /project/videos/profiles": {
+			"id": "projectListVideoProfiles",
+			"query": {
+				"queries": null,
+				"total": null
+			},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "projectListVideoProfiles",
+					"required": []
+				}
+			]
+		},
+		"GET /project/videos/profiles/{profileId}": {
+			"id": "projectGetVideoProfile",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "projectGetVideoProfile",
+					"required": []
+				}
+			]
+		},
 		"GET /proxy/rules": {
 			"id": "proxyListRules",
 			"query": {
@@ -4895,6 +5238,102 @@
 			"variants": [
 				{
 					"name": "advisorGetInsight",
+					"required": []
+				}
+			]
+		},
+		"GET /sandboxes": {
+			"id": "sandboxesList",
+			"query": {
+				"queries": null,
+				"total": null
+			},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "sandboxesList",
+					"required": []
+				}
+			]
+		},
+		"GET /sandboxes/{sandboxId}": {
+			"id": "sandboxesGet",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "sandboxesGet",
+					"required": []
+				}
+			]
+		},
+		"GET /sandboxes/{sandboxId}/files": {
+			"id": "sandboxesListFiles",
+			"query": {
+				"path": null
+			},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "sandboxesListFiles",
+					"required": []
+				}
+			]
+		},
+		"GET /sandboxes/{sandboxId}/files/download": {
+			"id": "sandboxesGetFileDownload",
+			"query": {
+				"path": null
+			},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "sandboxesGetFileDownload",
+					"required": [
+						"path"
+					]
+				}
+			]
+		},
+		"GET /sandboxes/{sandboxId}/processes": {
+			"id": "sandboxesListProcesses",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "sandboxesListProcesses",
+					"required": []
+				}
+			]
+		},
+		"GET /sandboxes/{sandboxId}/processes/{processId}": {
+			"id": "sandboxesGetProcess",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "sandboxesGetProcess",
+					"required": []
+				}
+			]
+		},
+		"GET /sandboxes/{sandboxId}/processes/{processId}/output": {
+			"id": "sandboxesGetProcessOutput",
+			"query": {
+				"offset": null,
+				"wait": null
+			},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "sandboxesGetProcessOutput",
 					"required": []
 				}
 			]
@@ -5526,6 +5965,60 @@
 				}
 			]
 		},
+		"GET /teams/{teamId}/sso/domains": {
+			"id": "teamsListSSODomains",
+			"query": {
+				"queries": null,
+				"total": null
+			},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "teamsListSSODomains",
+					"required": []
+				}
+			]
+		},
+		"GET /teams/{teamId}/sso/domains/{domainId}": {
+			"id": "teamsGetSSODomain",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "teamsGetSSODomain",
+					"required": []
+				}
+			]
+		},
+		"GET /teams/{teamId}/sso/providers": {
+			"id": "teamsListSSOProviders",
+			"query": {
+				"queries": null,
+				"total": null
+			},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "teamsListSSOProviders",
+					"required": []
+				}
+			]
+		},
+		"GET /teams/{teamId}/sso/providers/{providerId}": {
+			"id": "teamsGetSSOProvider",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "teamsGetSSOProvider",
+					"required": []
+				}
+			]
+		},
 		"GET /tokens/{tokenId}": {
 			"id": "tokensGet",
 			"query": {},
@@ -5930,6 +6423,183 @@
 				}
 			]
 		},
+		"GET /videos": {
+			"id": "videosList",
+			"query": {
+				"queries": null,
+				"total": null
+			},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "videosList",
+					"required": []
+				}
+			]
+		},
+		"GET /videos/{videoId}": {
+			"id": "videosGet",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "videosGet",
+					"required": []
+				}
+			]
+		},
+		"GET /videos/{videoId}/captions": {
+			"id": "videosListCaptions",
+			"query": {
+				"queries": null,
+				"total": null
+			},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "videosListCaptions",
+					"required": []
+				}
+			]
+		},
+		"GET /videos/{videoId}/outputs/{output}/captions/{captionId}/manifest": {
+			"id": "videosGetCaptionManifest",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "videosGetCaptionManifest",
+					"required": []
+				}
+			]
+		},
+		"GET /videos/{videoId}/outputs/cmaf/master.m3u8": {
+			"id": "videosGetCmafHlsManifest",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "videosGetCmafHlsManifest",
+					"required": []
+				}
+			]
+		},
+		"GET /videos/{videoId}/outputs/cmaf/master.mpd": {
+			"id": "videosGetCmafDashManifest",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "videosGetCmafDashManifest",
+					"required": []
+				}
+			]
+		},
+		"GET /videos/{videoId}/outputs/dash/master.mpd": {
+			"id": "videosGetDashManifest",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "videosGetDashManifest",
+					"required": []
+				}
+			]
+		},
+		"GET /videos/{videoId}/outputs/hls/master.m3u8": {
+			"id": "videosGetHlsManifest",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "videosGetHlsManifest",
+					"required": []
+				}
+			]
+		},
+		"GET /videos/{videoId}/renditions": {
+			"id": "videosListRenditions",
+			"query": {
+				"queries": null,
+				"total": null
+			},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "videosListRenditions",
+					"required": []
+				}
+			]
+		},
+		"GET /videos/{videoId}/renditions/{renditionId}": {
+			"id": "videosGetRendition",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "videosGetRendition",
+					"required": []
+				}
+			]
+		},
+		"GET /videos/{videoId}/thumbnails/{thumbnailId}": {
+			"id": "videosGetThumbnail",
+			"query": {
+				"width": null,
+				"height": null,
+				"output": [
+					"jpg",
+					"jpeg",
+					"png",
+					"webp",
+					"heic",
+					"avif",
+					"gif"
+				]
+			},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "videosGetThumbnail",
+					"required": []
+				}
+			]
+		},
+		"GET /videos/{videoId}/timeline": {
+			"id": "videosGetTimeline",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "videosGetTimeline",
+					"required": []
+				}
+			]
+		},
+		"GET /videos/codecs": {
+			"id": "videosListCodecs",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "videosListCodecs",
+					"required": []
+				}
+			]
+		},
 		"GET /waf/rules": {
 			"id": "wafListRules",
 			"query": {
@@ -6221,6 +6891,51 @@
 			"variants": [
 				{
 					"name": "analyticsUpdateProperty",
+					"required": []
+				}
+			]
+		},
+		"PATCH /analytics/properties/{propertyId}/annotations/{annotationId}": {
+			"id": "analyticsUpdateAnnotation",
+			"query": {},
+			"body": {
+				"date": null,
+				"content": null
+			},
+			"bodyTypes": {
+				"date": "string?",
+				"content": "string?"
+			},
+			"variants": [
+				{
+					"name": "analyticsUpdateAnnotation",
+					"required": []
+				}
+			]
+		},
+		"PATCH /analytics/properties/{propertyId}/goals/{goalId}": {
+			"id": "analyticsUpdateGoal",
+			"query": {},
+			"body": {
+				"name": null,
+				"type": [
+					"event",
+					"page"
+				],
+				"eventName": null,
+				"pagePath": null,
+				"queries": null
+			},
+			"bodyTypes": {
+				"name": "string?",
+				"type": "string?",
+				"eventName": "string?",
+				"pagePath": "string?",
+				"queries": "array?"
+			},
+			"variants": [
+				{
+					"name": "analyticsUpdateGoal",
 					"required": []
 				}
 			]
@@ -7092,7 +7807,8 @@
 					"normal",
 					"high"
 				],
-				"channelId": null
+				"channelId": null,
+				"mutableContent": null
 			},
 			"bodyTypes": {
 				"topics": "array?",
@@ -7113,7 +7829,8 @@
 				"contentAvailable": "boolean?",
 				"critical": "boolean?",
 				"priority": "string?",
-				"channelId": "string?"
+				"channelId": "string?",
+				"mutableContent": "boolean?"
 			},
 			"variants": [
 				{
@@ -7202,6 +7919,56 @@
 			"variants": [
 				{
 					"name": "messagingUpdateAppwriteProvider",
+					"required": []
+				}
+			]
+		},
+		"PATCH /messaging/providers/bird-email/{providerId}": {
+			"id": "messagingUpdateBirdEmailProvider",
+			"query": {},
+			"body": {
+				"name": null,
+				"enabled": null,
+				"apiKey": null,
+				"fromName": null,
+				"fromEmail": null,
+				"replyToName": null,
+				"replyToEmail": null
+			},
+			"bodyTypes": {
+				"name": "string",
+				"enabled": "boolean?",
+				"apiKey": "string",
+				"fromName": "string",
+				"fromEmail": "string",
+				"replyToName": "string",
+				"replyToEmail": "string"
+			},
+			"variants": [
+				{
+					"name": "messagingUpdateBirdEmailProvider",
+					"required": []
+				}
+			]
+		},
+		"PATCH /messaging/providers/bird-sms/{providerId}": {
+			"id": "messagingUpdateBirdSMSProvider",
+			"query": {},
+			"body": {
+				"name": null,
+				"enabled": null,
+				"apiKey": null,
+				"from": null
+			},
+			"bodyTypes": {
+				"name": "string",
+				"enabled": "boolean?",
+				"apiKey": "string",
+				"from": "string"
+			},
+			"variants": [
+				{
+					"name": "messagingUpdateBirdSMSProvider",
 					"required": []
 				}
 			]
@@ -7663,6 +8430,233 @@
 				}
 			]
 		},
+		"PATCH /monitors/dns/{monitorId}": {
+			"id": "monitorsUpdateDnsMonitor",
+			"query": {},
+			"body": {
+				"name": null,
+				"domain": null,
+				"record": [
+					"A",
+					"AAAA",
+					"CNAME",
+					"MX",
+					"TXT",
+					"NS"
+				],
+				"resolver": null,
+				"rules": null,
+				"interval": null,
+				"timeout": null,
+				"cooldown": null,
+				"enabled": null,
+				"notify": null,
+				"severity": [
+					"info",
+					"warning",
+					"error",
+					"critical"
+				],
+				"escalationId": null
+			},
+			"bodyTypes": {
+				"name": "string?",
+				"domain": "string?",
+				"record": "string?",
+				"resolver": "string?",
+				"rules": "array?",
+				"interval": "integer?",
+				"timeout": "integer?",
+				"cooldown": "integer?",
+				"enabled": "boolean?",
+				"notify": "array?",
+				"severity": "string?",
+				"escalationId": "string?"
+			},
+			"variants": [
+				{
+					"name": "monitorsUpdateDnsMonitor",
+					"required": []
+				}
+			]
+		},
+		"PATCH /monitors/http/{monitorId}": {
+			"id": "monitorsUpdateHttpMonitor",
+			"query": {},
+			"body": {
+				"name": null,
+				"url": null,
+				"method": [
+					"GET",
+					"HEAD",
+					"POST",
+					"PUT",
+					"PATCH",
+					"DELETE",
+					"OPTIONS"
+				],
+				"headers": null,
+				"body": null,
+				"rules": null,
+				"interval": null,
+				"timeout": null,
+				"cooldown": null,
+				"enabled": null,
+				"notify": null,
+				"severity": [
+					"info",
+					"warning",
+					"error",
+					"critical"
+				],
+				"escalationId": null
+			},
+			"bodyTypes": {
+				"name": "string?",
+				"url": "string?",
+				"method": "string?",
+				"headers": "object?",
+				"body": "string?",
+				"rules": "array?",
+				"interval": "integer?",
+				"timeout": "integer?",
+				"cooldown": "integer?",
+				"enabled": "boolean?",
+				"notify": "array?",
+				"severity": "string?",
+				"escalationId": "string?"
+			},
+			"variants": [
+				{
+					"name": "monitorsUpdateHttpMonitor",
+					"required": []
+				}
+			]
+		},
+		"PATCH /monitors/smtp/{monitorId}": {
+			"id": "monitorsUpdateSmtpMonitor",
+			"query": {},
+			"body": {
+				"name": null,
+				"host": null,
+				"port": null,
+				"tlsMode": [
+					"none",
+					"starttls",
+					"implicit",
+					"auto"
+				],
+				"rules": null,
+				"interval": null,
+				"timeout": null,
+				"cooldown": null,
+				"enabled": null,
+				"notify": null,
+				"severity": [
+					"info",
+					"warning",
+					"error",
+					"critical"
+				],
+				"escalationId": null
+			},
+			"bodyTypes": {
+				"name": "string?",
+				"host": "string?",
+				"port": "integer?",
+				"tlsMode": "string?",
+				"rules": "array?",
+				"interval": "integer?",
+				"timeout": "integer?",
+				"cooldown": "integer?",
+				"enabled": "boolean?",
+				"notify": "array?",
+				"severity": "string?",
+				"escalationId": "string?"
+			},
+			"variants": [
+				{
+					"name": "monitorsUpdateSmtpMonitor",
+					"required": []
+				}
+			]
+		},
+		"PATCH /monitors/tcp/{monitorId}": {
+			"id": "monitorsUpdateTcpMonitor",
+			"query": {},
+			"body": {
+				"name": null,
+				"host": null,
+				"port": null,
+				"rules": null,
+				"interval": null,
+				"timeout": null,
+				"cooldown": null,
+				"enabled": null,
+				"notify": null,
+				"severity": [
+					"info",
+					"warning",
+					"error",
+					"critical"
+				],
+				"escalationId": null
+			},
+			"bodyTypes": {
+				"name": "string?",
+				"host": "string?",
+				"port": "integer?",
+				"rules": "array?",
+				"interval": "integer?",
+				"timeout": "integer?",
+				"cooldown": "integer?",
+				"enabled": "boolean?",
+				"notify": "array?",
+				"severity": "string?",
+				"escalationId": "string?"
+			},
+			"variants": [
+				{
+					"name": "monitorsUpdateTcpMonitor",
+					"required": []
+				}
+			]
+		},
+		"PATCH /monitors/usage/{monitorId}": {
+			"id": "monitorsUpdateUsageMonitor",
+			"query": {},
+			"body": {
+				"name": null,
+				"rules": null,
+				"window": null,
+				"cooldown": null,
+				"enabled": null,
+				"notify": null,
+				"severity": [
+					"info",
+					"warning",
+					"error",
+					"critical"
+				],
+				"escalationId": null
+			},
+			"bodyTypes": {
+				"name": "string?",
+				"rules": "array?",
+				"window": "integer?",
+				"cooldown": "integer?",
+				"enabled": "boolean?",
+				"notify": "array?",
+				"severity": "string?",
+				"escalationId": "string?"
+			},
+			"variants": [
+				{
+					"name": "monitorsUpdateUsageMonitor",
+					"required": []
+				}
+			]
+		},
 		"PATCH /mysql/{databaseId}": {
 			"id": "mysqlUpdate",
 			"query": {},
@@ -7779,25 +8773,37 @@
 				"mode": null,
 				"maxConnections": null,
 				"defaultPoolSize": null,
-				"readWriteSplitting": null,
-				"poolerCpuRequest": null,
-				"poolerCpuLimit": null,
-				"poolerMemoryRequest": null,
-				"poolerMemoryLimit": null
+				"readWriteSplitting": null
 			},
 			"bodyTypes": {
 				"mode": "string?",
 				"maxConnections": "integer?",
 				"defaultPoolSize": "integer?",
-				"readWriteSplitting": "boolean?",
-				"poolerCpuRequest": "string?",
-				"poolerCpuLimit": "string?",
-				"poolerMemoryRequest": "string?",
-				"poolerMemoryLimit": "string?"
+				"readWriteSplitting": "boolean?"
 			},
 			"variants": [
 				{
 					"name": "mysqlUpdatePooler",
+					"required": []
+				}
+			]
+		},
+		"PATCH /organization/escalations/{escalationId}": {
+			"id": "organizationUpdateEscalation",
+			"query": {},
+			"body": {
+				"name": null,
+				"steps": null,
+				"repeat": null
+			},
+			"bodyTypes": {
+				"name": "string?",
+				"steps": "array?",
+				"repeat": "integer?"
+			},
+			"variants": [
+				{
+					"name": "organizationUpdateEscalation",
 					"required": []
 				}
 			]
@@ -7954,21 +8960,13 @@
 				"mode": null,
 				"maxConnections": null,
 				"defaultPoolSize": null,
-				"readWriteSplitting": null,
-				"poolerCpuRequest": null,
-				"poolerCpuLimit": null,
-				"poolerMemoryRequest": null,
-				"poolerMemoryLimit": null
+				"readWriteSplitting": null
 			},
 			"bodyTypes": {
 				"mode": "string?",
 				"maxConnections": "integer?",
 				"defaultPoolSize": "integer?",
-				"readWriteSplitting": "boolean?",
-				"poolerCpuRequest": "string?",
-				"poolerCpuLimit": "string?",
-				"poolerMemoryRequest": "string?",
-				"poolerMemoryLimit": "string?"
+				"readWriteSplitting": "boolean?"
 			},
 			"variants": [
 				{
@@ -8163,6 +9161,26 @@
 				}
 			]
 		},
+		"PATCH /project/oauth2/atlassian": {
+			"id": "projectUpdateOAuth2Atlassian",
+			"query": {},
+			"body": {
+				"clientId": null,
+				"clientSecret": null,
+				"enabled": null
+			},
+			"bodyTypes": {
+				"clientId": "string?",
+				"clientSecret": "string?",
+				"enabled": "boolean?"
+			},
+			"variants": [
+				{
+					"name": "projectUpdateOAuth2Atlassian",
+					"required": []
+				}
+			]
+		},
 		"PATCH /project/oauth2/auth0": {
 			"id": "projectUpdateOAuth2Auth0",
 			"query": {},
@@ -8233,6 +9251,26 @@
 				}
 			]
 		},
+		"PATCH /project/oauth2/bird": {
+			"id": "projectUpdateOAuth2Bird",
+			"query": {},
+			"body": {
+				"clientId": null,
+				"clientSecret": null,
+				"enabled": null
+			},
+			"bodyTypes": {
+				"clientId": "string?",
+				"clientSecret": "string?",
+				"enabled": "boolean?"
+			},
+			"variants": [
+				{
+					"name": "projectUpdateOAuth2Bird",
+					"required": []
+				}
+			]
+		},
 		"PATCH /project/oauth2/bitbucket": {
 			"id": "projectUpdateOAuth2Bitbucket",
 			"query": {},
@@ -8289,6 +9327,28 @@
 			"variants": [
 				{
 					"name": "projectUpdateOAuth2Box",
+					"required": []
+				}
+			]
+		},
+		"PATCH /project/oauth2/clerk": {
+			"id": "projectUpdateOAuth2Clerk",
+			"query": {},
+			"body": {
+				"clientId": null,
+				"clientSecret": null,
+				"endpoint": null,
+				"enabled": null
+			},
+			"bodyTypes": {
+				"clientId": "string?",
+				"clientSecret": "string?",
+				"endpoint": "string?",
+				"enabled": "boolean?"
+			},
+			"variants": [
+				{
+					"name": "projectUpdateOAuth2Clerk",
 					"required": []
 				}
 			]
@@ -8576,6 +9636,26 @@
 				}
 			]
 		},
+		"PATCH /project/oauth2/instagram": {
+			"id": "projectUpdateOAuth2Instagram",
+			"query": {},
+			"body": {
+				"clientId": null,
+				"clientSecret": null,
+				"enabled": null
+			},
+			"bodyTypes": {
+				"clientId": "string?",
+				"clientSecret": "string?",
+				"enabled": "boolean?"
+			},
+			"variants": [
+				{
+					"name": "projectUpdateOAuth2Instagram",
+					"required": []
+				}
+			]
+		},
 		"PATCH /project/oauth2/kakao": {
 			"id": "projectUpdateOAuth2Kakao",
 			"query": {},
@@ -8647,6 +9727,46 @@
 				}
 			]
 		},
+		"PATCH /project/oauth2/line": {
+			"id": "projectUpdateOAuth2Line",
+			"query": {},
+			"body": {
+				"clientId": null,
+				"clientSecret": null,
+				"enabled": null
+			},
+			"bodyTypes": {
+				"clientId": "string?",
+				"clientSecret": "string?",
+				"enabled": "boolean?"
+			},
+			"variants": [
+				{
+					"name": "projectUpdateOAuth2Line",
+					"required": []
+				}
+			]
+		},
+		"PATCH /project/oauth2/linear": {
+			"id": "projectUpdateOAuth2Linear",
+			"query": {},
+			"body": {
+				"clientId": null,
+				"clientSecret": null,
+				"enabled": null
+			},
+			"bodyTypes": {
+				"clientId": "string?",
+				"clientSecret": "string?",
+				"enabled": "boolean?"
+			},
+			"variants": [
+				{
+					"name": "projectUpdateOAuth2Linear",
+					"required": []
+				}
+			]
+		},
 		"PATCH /project/oauth2/linkedin": {
 			"id": "projectUpdateOAuth2Linkedin",
 			"query": {},
@@ -8712,6 +9832,26 @@
 			"variants": [
 				{
 					"name": "projectUpdateOAuth2Naver",
+					"required": []
+				}
+			]
+		},
+		"PATCH /project/oauth2/netlify": {
+			"id": "projectUpdateOAuth2Netlify",
+			"query": {},
+			"body": {
+				"clientId": null,
+				"clientSecret": null,
+				"enabled": null
+			},
+			"bodyTypes": {
+				"clientId": "string?",
+				"clientSecret": "string?",
+				"enabled": "boolean?"
+			},
+			"variants": [
+				{
+					"name": "projectUpdateOAuth2Netlify",
 					"required": []
 				}
 			]
@@ -8803,6 +9943,26 @@
 				}
 			]
 		},
+		"PATCH /project/oauth2/patreon": {
+			"id": "projectUpdateOAuth2Patreon",
+			"query": {},
+			"body": {
+				"clientId": null,
+				"clientSecret": null,
+				"enabled": null
+			},
+			"bodyTypes": {
+				"clientId": "string?",
+				"clientSecret": "string?",
+				"enabled": "boolean?"
+			},
+			"variants": [
+				{
+					"name": "projectUpdateOAuth2Patreon",
+					"required": []
+				}
+			]
+		},
 		"PATCH /project/oauth2/paypal": {
 			"id": "projectUpdateOAuth2Paypal",
 			"query": {},
@@ -8863,6 +10023,46 @@
 				}
 			]
 		},
+		"PATCH /project/oauth2/railway": {
+			"id": "projectUpdateOAuth2Railway",
+			"query": {},
+			"body": {
+				"clientId": null,
+				"clientSecret": null,
+				"enabled": null
+			},
+			"bodyTypes": {
+				"clientId": "string?",
+				"clientSecret": "string?",
+				"enabled": "boolean?"
+			},
+			"variants": [
+				{
+					"name": "projectUpdateOAuth2Railway",
+					"required": []
+				}
+			]
+		},
+		"PATCH /project/oauth2/reddit": {
+			"id": "projectUpdateOAuth2Reddit",
+			"query": {},
+			"body": {
+				"clientId": null,
+				"clientSecret": null,
+				"enabled": null
+			},
+			"bodyTypes": {
+				"clientId": "string?",
+				"clientSecret": "string?",
+				"enabled": "boolean?"
+			},
+			"variants": [
+				{
+					"name": "projectUpdateOAuth2Reddit",
+					"required": []
+				}
+			]
+		},
 		"PATCH /project/oauth2/resend": {
 			"id": "projectUpdateOAuth2Resend",
 			"query": {},
@@ -8879,6 +10079,26 @@
 			"variants": [
 				{
 					"name": "projectUpdateOAuth2Resend",
+					"required": []
+				}
+			]
+		},
+		"PATCH /project/oauth2/roblox": {
+			"id": "projectUpdateOAuth2Roblox",
+			"query": {},
+			"body": {
+				"clientId": null,
+				"clientSecret": null,
+				"enabled": null
+			},
+			"bodyTypes": {
+				"clientId": "string?",
+				"clientSecret": "string?",
+				"enabled": "boolean?"
+			},
+			"variants": [
+				{
+					"name": "projectUpdateOAuth2Roblox",
 					"required": []
 				}
 			]
@@ -8948,6 +10168,26 @@
 				}
 			]
 		},
+		"PATCH /project/oauth2/strava": {
+			"id": "projectUpdateOAuth2Strava",
+			"query": {},
+			"body": {
+				"clientId": null,
+				"clientSecret": null,
+				"enabled": null
+			},
+			"bodyTypes": {
+				"clientId": "string?",
+				"clientSecret": "string?",
+				"enabled": "boolean?"
+			},
+			"variants": [
+				{
+					"name": "projectUpdateOAuth2Strava",
+					"required": []
+				}
+			]
+		},
 		"PATCH /project/oauth2/stripe": {
 			"id": "projectUpdateOAuth2Stripe",
 			"query": {},
@@ -8964,6 +10204,26 @@
 			"variants": [
 				{
 					"name": "projectUpdateOAuth2Stripe",
+					"required": []
+				}
+			]
+		},
+		"PATCH /project/oauth2/supabase": {
+			"id": "projectUpdateOAuth2Supabase",
+			"query": {},
+			"body": {
+				"clientId": null,
+				"clientSecret": null,
+				"enabled": null
+			},
+			"bodyTypes": {
+				"clientId": "string?",
+				"clientSecret": "string?",
+				"enabled": "boolean?"
+			},
+			"variants": [
+				{
+					"name": "projectUpdateOAuth2Supabase",
 					"required": []
 				}
 			]
@@ -9048,6 +10308,26 @@
 				}
 			]
 		},
+		"PATCH /project/oauth2/vercel": {
+			"id": "projectUpdateOAuth2Vercel",
+			"query": {},
+			"body": {
+				"clientId": null,
+				"clientSecret": null,
+				"enabled": null
+			},
+			"bodyTypes": {
+				"clientId": "string?",
+				"clientSecret": "string?",
+				"enabled": "boolean?"
+			},
+			"variants": [
+				{
+					"name": "projectUpdateOAuth2Vercel",
+					"required": []
+				}
+			]
+		},
 		"PATCH /project/oauth2/vipps": {
 			"id": "projectUpdateOAuth2Vipps",
 			"query": {},
@@ -9084,6 +10364,26 @@
 			"variants": [
 				{
 					"name": "projectUpdateOAuth2VippsSandbox",
+					"required": []
+				}
+			]
+		},
+		"PATCH /project/oauth2/vk": {
+			"id": "projectUpdateOAuth2VK",
+			"query": {},
+			"body": {
+				"clientId": null,
+				"clientSecret": null,
+				"enabled": null
+			},
+			"bodyTypes": {
+				"clientId": "string?",
+				"clientSecret": "string?",
+				"enabled": "boolean?"
+			},
+			"variants": [
+				{
+					"name": "projectUpdateOAuth2VK",
 					"required": []
 				}
 			]
@@ -9883,6 +11183,30 @@
 				}
 			]
 		},
+		"PATCH /project/videos/profiles/{profileId}": {
+			"id": "projectUpdateVideoProfile",
+			"query": {},
+			"body": {
+				"name": null,
+				"videoBitRate": null,
+				"audioBitRate": null,
+				"width": null,
+				"height": null
+			},
+			"bodyTypes": {
+				"name": "string?",
+				"videoBitRate": "integer?",
+				"audioBitRate": "integer?",
+				"width": "integer?",
+				"height": "integer?"
+			},
+			"variants": [
+				{
+					"name": "projectUpdateVideoProfile",
+					"required": []
+				}
+			]
+		},
 		"PATCH /proxy/rules/{ruleId}/function": {
 			"id": "proxyUpdateFunctionRule",
 			"query": {},
@@ -9967,6 +11291,27 @@
 				{
 					"name": "proxyUpdateRuleStatus",
 					"required": []
+				}
+			]
+		},
+		"PATCH /sandboxes/{sandboxId}/processes/{processId}/size": {
+			"id": "sandboxesUpdateProcessSize",
+			"query": {},
+			"body": {
+				"cols": null,
+				"rows": null
+			},
+			"bodyTypes": {
+				"cols": "integer",
+				"rows": "integer"
+			},
+			"variants": [
+				{
+					"name": "sandboxesUpdateProcessSize",
+					"required": [
+						"cols",
+						"rows"
+					]
 				}
 			]
 		},
@@ -10622,6 +11967,36 @@
 				}
 			]
 		},
+		"PATCH /teams/{teamId}/sso/domains/{domainId}/status": {
+			"id": "teamsUpdateSSODomainStatus",
+			"query": {},
+			"body": {},
+			"bodyTypes": {},
+			"variants": [
+				{
+					"name": "teamsUpdateSSODomainStatus",
+					"required": []
+				}
+			]
+		},
+		"PATCH /teams/{teamId}/sso/required": {
+			"id": "teamsUpdateSSORequired",
+			"query": {},
+			"body": {
+				"required": null
+			},
+			"bodyTypes": {
+				"required": "boolean"
+			},
+			"variants": [
+				{
+					"name": "teamsUpdateSSORequired",
+					"required": [
+						"required"
+					]
+				}
+			]
+		},
 		"PATCH /tokens/{tokenId}": {
 			"id": "tokensUpdate",
 			"query": {},
@@ -10936,6 +12311,48 @@
 				}
 			]
 		},
+		"PATCH /videos/{videoId}": {
+			"id": "videosUpdate",
+			"query": {},
+			"body": {
+				"name": null,
+				"permissions": null
+			},
+			"bodyTypes": {
+				"name": "string?",
+				"permissions": "array?"
+			},
+			"variants": [
+				{
+					"name": "videosUpdate",
+					"required": []
+				}
+			]
+		},
+		"PATCH /videos/{videoId}/captions/{captionId}": {
+			"id": "videosUpdateCaption",
+			"query": {},
+			"body": {
+				"bucketId": null,
+				"fileId": null,
+				"name": null,
+				"language": null,
+				"default": null
+			},
+			"bodyTypes": {
+				"bucketId": "string",
+				"fileId": "string",
+				"name": "string",
+				"language": "string",
+				"default": "boolean?"
+			},
+			"variants": [
+				{
+					"name": "videosUpdateCaption",
+					"required": []
+				}
+			]
+		},
 		"PATCH /waf/rules/bypass/{ruleId}": {
 			"id": "wafUpdateBypassRule",
 			"query": {},
@@ -10980,6 +12397,9 @@
 				"conditions": null,
 				"difficulty": null,
 				"ttl": null,
+				"password": null,
+				"attempts": null,
+				"attemptsInterval": null,
 				"schedule": null
 			},
 			"bodyTypes": {
@@ -10993,6 +12413,9 @@
 				"conditions": "array?",
 				"difficulty": "integer?",
 				"ttl": "integer?",
+				"password": "string?",
+				"attempts": "integer?",
+				"attemptsInterval": "integer?",
 				"schedule": "object?"
 			},
 			"variants": [
@@ -11373,11 +12796,11 @@
 			"id": "accountCreateSession",
 			"query": {},
 			"body": {
-				"userId": null,
+				"tokenId": null,
 				"secret": null
 			},
 			"bodyTypes": {
-				"userId": "string",
+				"tokenId": "string",
 				"secret": "string"
 			},
 			"variants": [
@@ -11385,7 +12808,7 @@
 					"name": "accountCreateSession",
 					"required": [
 						"secret",
-						"userId"
+						"tokenId"
 					]
 				}
 			]
@@ -11558,6 +12981,30 @@
 				}
 			]
 		},
+		"POST /analytics/properties/{propertyId}/annotations": {
+			"id": "analyticsCreateAnnotation",
+			"query": {},
+			"body": {
+				"annotationId": null,
+				"date": null,
+				"content": null
+			},
+			"bodyTypes": {
+				"annotationId": "string",
+				"date": "string",
+				"content": "string"
+			},
+			"variants": [
+				{
+					"name": "analyticsCreateAnnotation",
+					"required": [
+						"annotationId",
+						"content",
+						"date"
+					]
+				}
+			]
+		},
 		"POST /analytics/properties/{propertyId}/events": {
 			"id": "analyticsCreateEvent",
 			"query": {},
@@ -11597,6 +13044,39 @@
 					"required": [
 						"name",
 						"url"
+					]
+				}
+			]
+		},
+		"POST /analytics/properties/{propertyId}/goals": {
+			"id": "analyticsCreateGoal",
+			"query": {},
+			"body": {
+				"goalId": null,
+				"name": null,
+				"type": [
+					"event",
+					"page"
+				],
+				"eventName": null,
+				"pagePath": null,
+				"queries": null
+			},
+			"bodyTypes": {
+				"goalId": "string",
+				"name": "string",
+				"type": "string",
+				"eventName": "string",
+				"pagePath": "string",
+				"queries": "array"
+			},
+			"variants": [
+				{
+					"name": "analyticsCreateGoal",
+					"required": [
+						"goalId",
+						"name",
+						"type"
 					]
 				}
 			]
@@ -13352,7 +14832,6 @@
 					"reviews.write",
 					"presences.read",
 					"presences.write",
-					"videos.play",
 					"videos.read",
 					"videos.write",
 					"dedicatedDatabases.execute",
@@ -13373,6 +14852,10 @@
 					"oauth2.read",
 					"oauth2.write",
 					"oauth2.introspect",
+					"ai.generations.read",
+					"ai.generations.write",
+					"sandboxes.read",
+					"sandboxes.write",
 					"analytics.read",
 					"analytics.write"
 				],
@@ -13711,7 +15194,8 @@
 					"normal",
 					"high"
 				],
-				"channelId": null
+				"channelId": null,
+				"mutableContent": null
 			},
 			"bodyTypes": {
 				"messageId": "string",
@@ -13733,7 +15217,8 @@
 				"contentAvailable": "boolean",
 				"critical": "boolean",
 				"priority": "string",
-				"channelId": "string"
+				"channelId": "string",
+				"mutableContent": "boolean"
 			},
 			"variants": [
 				{
@@ -13842,6 +15327,66 @@
 			"variants": [
 				{
 					"name": "messagingCreateAppwriteProvider",
+					"required": [
+						"name",
+						"providerId"
+					]
+				}
+			]
+		},
+		"POST /messaging/providers/bird-email": {
+			"id": "messagingCreateBirdEmailProvider",
+			"query": {},
+			"body": {
+				"providerId": null,
+				"name": null,
+				"apiKey": null,
+				"fromName": null,
+				"fromEmail": null,
+				"replyToName": null,
+				"replyToEmail": null,
+				"enabled": null
+			},
+			"bodyTypes": {
+				"providerId": "string",
+				"name": "string",
+				"apiKey": "string",
+				"fromName": "string",
+				"fromEmail": "string",
+				"replyToName": "string",
+				"replyToEmail": "string",
+				"enabled": "boolean?"
+			},
+			"variants": [
+				{
+					"name": "messagingCreateBirdEmailProvider",
+					"required": [
+						"name",
+						"providerId"
+					]
+				}
+			]
+		},
+		"POST /messaging/providers/bird-sms": {
+			"id": "messagingCreateBirdSMSProvider",
+			"query": {},
+			"body": {
+				"providerId": null,
+				"name": null,
+				"from": null,
+				"apiKey": null,
+				"enabled": null
+			},
+			"bodyTypes": {
+				"providerId": "string",
+				"name": "string",
+				"from": "string",
+				"apiKey": "string",
+				"enabled": "boolean?"
+			},
+			"variants": [
+				{
+					"name": "messagingCreateBirdSMSProvider",
 					"required": [
 						"name",
 						"providerId"
@@ -14820,6 +16365,224 @@
 				}
 			]
 		},
+		"POST /monitors/dns": {
+			"id": "monitorsCreateDnsMonitor",
+			"query": {},
+			"body": {
+				"monitorId": null,
+				"name": null,
+				"domain": null,
+				"record": [
+					"A",
+					"AAAA",
+					"CNAME",
+					"MX",
+					"TXT",
+					"NS"
+				],
+				"resolver": null,
+				"rules": null,
+				"interval": null,
+				"timeout": null,
+				"cooldown": null,
+				"enabled": null,
+				"notify": null,
+				"severity": [
+					"info",
+					"warning",
+					"error",
+					"critical"
+				],
+				"escalationId": null
+			},
+			"bodyTypes": {
+				"monitorId": "string",
+				"name": "string",
+				"domain": "string",
+				"record": "string",
+				"resolver": "string",
+				"rules": "array",
+				"interval": "integer?",
+				"timeout": "integer",
+				"cooldown": "integer",
+				"enabled": "boolean",
+				"notify": "array",
+				"severity": "string",
+				"escalationId": "string"
+			},
+			"variants": [
+				{
+					"name": "monitorsCreateDnsMonitor",
+					"required": [
+						"domain",
+						"monitorId",
+						"name"
+					]
+				}
+			]
+		},
+		"POST /monitors/http": {
+			"id": "monitorsCreateHttpMonitor",
+			"query": {},
+			"body": {
+				"monitorId": null,
+				"name": null,
+				"url": null,
+				"method": [
+					"GET",
+					"HEAD",
+					"POST",
+					"PUT",
+					"PATCH",
+					"DELETE",
+					"OPTIONS"
+				],
+				"headers": null,
+				"body": null,
+				"rules": null,
+				"interval": null,
+				"timeout": null,
+				"cooldown": null,
+				"enabled": null,
+				"notify": null,
+				"severity": [
+					"info",
+					"warning",
+					"error",
+					"critical"
+				],
+				"escalationId": null
+			},
+			"bodyTypes": {
+				"monitorId": "string",
+				"name": "string",
+				"url": "string",
+				"method": "string",
+				"headers": "object",
+				"body": "string",
+				"rules": "array",
+				"interval": "integer?",
+				"timeout": "integer",
+				"cooldown": "integer",
+				"enabled": "boolean",
+				"notify": "array",
+				"severity": "string",
+				"escalationId": "string"
+			},
+			"variants": [
+				{
+					"name": "monitorsCreateHttpMonitor",
+					"required": [
+						"monitorId",
+						"name",
+						"url"
+					]
+				}
+			]
+		},
+		"POST /monitors/smtp": {
+			"id": "monitorsCreateSmtpMonitor",
+			"query": {},
+			"body": {
+				"monitorId": null,
+				"name": null,
+				"host": null,
+				"port": null,
+				"tlsMode": [
+					"none",
+					"starttls",
+					"implicit",
+					"auto"
+				],
+				"rules": null,
+				"interval": null,
+				"timeout": null,
+				"cooldown": null,
+				"enabled": null,
+				"notify": null,
+				"severity": [
+					"info",
+					"warning",
+					"error",
+					"critical"
+				],
+				"escalationId": null
+			},
+			"bodyTypes": {
+				"monitorId": "string",
+				"name": "string",
+				"host": "string",
+				"port": "integer",
+				"tlsMode": "string",
+				"rules": "array",
+				"interval": "integer?",
+				"timeout": "integer",
+				"cooldown": "integer",
+				"enabled": "boolean",
+				"notify": "array",
+				"severity": "string",
+				"escalationId": "string"
+			},
+			"variants": [
+				{
+					"name": "monitorsCreateSmtpMonitor",
+					"required": [
+						"host",
+						"monitorId",
+						"name",
+						"port"
+					]
+				}
+			]
+		},
+		"POST /monitors/tcp": {
+			"id": "monitorsCreateTcpMonitor",
+			"query": {},
+			"body": {
+				"monitorId": null,
+				"name": null,
+				"host": null,
+				"port": null,
+				"rules": null,
+				"interval": null,
+				"timeout": null,
+				"cooldown": null,
+				"enabled": null,
+				"notify": null,
+				"severity": [
+					"info",
+					"warning",
+					"error",
+					"critical"
+				],
+				"escalationId": null
+			},
+			"bodyTypes": {
+				"monitorId": "string",
+				"name": "string",
+				"host": "string",
+				"port": "integer",
+				"rules": "array",
+				"interval": "integer?",
+				"timeout": "integer",
+				"cooldown": "integer",
+				"enabled": "boolean",
+				"notify": "array",
+				"severity": "string",
+				"escalationId": "string"
+			},
+			"variants": [
+				{
+					"name": "monitorsCreateTcpMonitor",
+					"required": [
+						"host",
+						"monitorId",
+						"name",
+						"port"
+					]
+				}
+			]
+		},
 		"POST /monitors/usage": {
 			"id": "monitorsCreateUsageMonitor",
 			"query": {},
@@ -14831,7 +16594,13 @@
 				"cooldown": null,
 				"enabled": null,
 				"notify": null,
-				"severity": null
+				"severity": [
+					"info",
+					"warning",
+					"error",
+					"critical"
+				],
+				"escalationId": null
 			},
 			"bodyTypes": {
 				"monitorId": "string",
@@ -14841,7 +16610,8 @@
 				"cooldown": "integer",
 				"enabled": "boolean",
 				"notify": "array",
-				"severity": "string"
+				"severity": "string",
+				"escalationId": "string"
 			},
 			"variants": [
 				{
@@ -15337,6 +17107,32 @@
 				}
 			]
 		},
+		"POST /organization/escalations": {
+			"id": "organizationCreateEscalation",
+			"query": {},
+			"body": {
+				"escalationId": null,
+				"name": null,
+				"steps": null,
+				"repeat": null
+			},
+			"bodyTypes": {
+				"escalationId": "string",
+				"name": "string",
+				"steps": "array",
+				"repeat": "integer"
+			},
+			"variants": [
+				{
+					"name": "organizationCreateEscalation",
+					"required": [
+						"escalationId",
+						"name",
+						"steps"
+					]
+				}
+			]
+		},
 		"POST /organization/installations": {
 			"id": "organizationCreateInstallation",
 			"query": {},
@@ -15534,7 +17330,6 @@
 					"reviews.write",
 					"presences.read",
 					"presences.write",
-					"videos.play",
 					"videos.read",
 					"videos.write",
 					"dedicatedDatabases.execute",
@@ -15555,6 +17350,10 @@
 					"oauth2.read",
 					"oauth2.write",
 					"oauth2.introspect",
+					"ai.generations.read",
+					"ai.generations.write",
+					"sandboxes.read",
+					"sandboxes.write",
 					"analytics.read",
 					"analytics.write"
 				],
@@ -15995,7 +17794,6 @@
 					"reviews.write",
 					"presences.read",
 					"presences.write",
-					"videos.play",
 					"videos.read",
 					"videos.write",
 					"dedicatedDatabases.execute",
@@ -16016,6 +17814,10 @@
 					"oauth2.read",
 					"oauth2.write",
 					"oauth2.introspect",
+					"ai.generations.read",
+					"ai.generations.write",
+					"sandboxes.read",
+					"sandboxes.write",
 					"analytics.read",
 					"analytics.write"
 				],
@@ -16242,6 +18044,45 @@
 				}
 			]
 		},
+		"POST /project/videos/profiles": {
+			"id": "projectCreateVideoProfile",
+			"query": {},
+			"body": {
+				"profileId": null,
+				"name": null,
+				"videoBitRate": null,
+				"audioBitRate": null,
+				"width": null,
+				"height": null,
+				"codec": [
+					"h264",
+					"hevc",
+					"vp9"
+				]
+			},
+			"bodyTypes": {
+				"profileId": "string",
+				"name": "string",
+				"videoBitRate": "integer",
+				"audioBitRate": "integer",
+				"width": "integer",
+				"height": "integer",
+				"codec": "string"
+			},
+			"variants": [
+				{
+					"name": "projectCreateVideoProfile",
+					"required": [
+						"audioBitRate",
+						"height",
+						"name",
+						"profileId",
+						"videoBitRate",
+						"width"
+					]
+				}
+			]
+		},
 		"POST /proxy/invalidations": {
 			"id": "proxyCreateInvalidation",
 			"query": {},
@@ -16390,6 +18231,120 @@
 					"required": [
 						"domain",
 						"functionId"
+					]
+				}
+			]
+		},
+		"POST /sandboxes": {
+			"id": "sandboxesCreate",
+			"query": {},
+			"body": {
+				"sandboxId": null,
+				"image": [
+					"node-22",
+					"python-3.12",
+					"ubuntu-24.04"
+				],
+				"specification": null,
+				"timeout": null,
+				"idleTimeout": null,
+				"variables": null
+			},
+			"bodyTypes": {
+				"sandboxId": "string",
+				"image": "string",
+				"specification": "string",
+				"timeout": "integer",
+				"idleTimeout": "integer",
+				"variables": "object"
+			},
+			"variants": [
+				{
+					"name": "sandboxesCreate",
+					"required": [
+						"image",
+						"sandboxId"
+					]
+				}
+			]
+		},
+		"POST /sandboxes/{sandboxId}/executions": {
+			"id": "sandboxesCreateExecution",
+			"query": {},
+			"body": {
+				"command": null,
+				"timeout": null
+			},
+			"bodyTypes": {
+				"command": "string",
+				"timeout": "integer"
+			},
+			"variants": [
+				{
+					"name": "sandboxesCreateExecution",
+					"required": [
+						"command"
+					]
+				}
+			]
+		},
+		"POST /sandboxes/{sandboxId}/files": {
+			"id": "sandboxesCreateFile",
+			"query": {},
+			"body": {
+				"path": null,
+				"file": null
+			},
+			"bodyTypes": {
+				"path": "string",
+				"file": "string"
+			},
+			"variants": [
+				{
+					"name": "sandboxesCreateFile",
+					"required": [
+						"file",
+						"path"
+					]
+				}
+			]
+		},
+		"POST /sandboxes/{sandboxId}/processes": {
+			"id": "sandboxesCreateProcess",
+			"query": {},
+			"body": {
+				"command": null,
+				"pty": null,
+				"cols": null,
+				"rows": null
+			},
+			"bodyTypes": {
+				"command": "string",
+				"pty": "boolean",
+				"cols": "integer",
+				"rows": "integer"
+			},
+			"variants": [
+				{
+					"name": "sandboxesCreateProcess",
+					"required": []
+				}
+			]
+		},
+		"POST /sandboxes/{sandboxId}/processes/{processId}/input": {
+			"id": "sandboxesCreateProcessInput",
+			"query": {},
+			"body": {
+				"data": null
+			},
+			"bodyTypes": {
+				"data": "string"
+			},
+			"variants": [
+				{
+					"name": "sandboxesCreateProcessInput",
+					"required": [
+						"data"
 					]
 				}
 			]
@@ -16659,7 +18614,6 @@
 					"reviews.write",
 					"presences.read",
 					"presences.write",
-					"videos.play",
 					"videos.read",
 					"videos.write",
 					"dedicatedDatabases.execute",
@@ -16680,6 +18634,10 @@
 					"oauth2.read",
 					"oauth2.write",
 					"oauth2.introspect",
+					"ai.generations.read",
+					"ai.generations.write",
+					"sandboxes.read",
+					"sandboxes.write",
 					"analytics.read",
 					"analytics.write"
 				],
@@ -17773,6 +19731,61 @@
 				}
 			]
 		},
+		"POST /teams/{teamId}/sso/domains": {
+			"id": "teamsCreateSSODomain",
+			"query": {},
+			"body": {
+				"domain": null
+			},
+			"bodyTypes": {
+				"domain": "string"
+			},
+			"variants": [
+				{
+					"name": "teamsCreateSSODomain",
+					"required": [
+						"domain"
+					]
+				}
+			]
+		},
+		"POST /teams/{teamId}/sso/providers/oidc": {
+			"id": "teamsCreateOidcSsoProvider",
+			"query": {},
+			"body": {
+				"name": null,
+				"roles": null,
+				"clientId": null,
+				"clientSecret": null,
+				"wellKnownURL": null,
+				"authorizationURL": null,
+				"tokenURL": null,
+				"userInfoURL": null,
+				"enabled": null
+			},
+			"bodyTypes": {
+				"name": "string",
+				"roles": "array",
+				"clientId": "string",
+				"clientSecret": "string",
+				"wellKnownURL": "string",
+				"authorizationURL": "string",
+				"tokenURL": "string",
+				"userInfoURL": "string",
+				"enabled": "boolean"
+			},
+			"variants": [
+				{
+					"name": "teamsCreateOidcSsoProvider",
+					"required": [
+						"clientId",
+						"clientSecret",
+						"name",
+						"roles"
+					]
+				}
+			]
+		},
 		"POST /tokens/buckets/{bucketId}/files/{fileId}": {
 			"id": "tokensCreateFileToken",
 			"query": {},
@@ -18321,6 +20334,88 @@
 				}
 			]
 		},
+		"POST /videos": {
+			"id": "videosCreate",
+			"query": {},
+			"body": {
+				"videoId": null,
+				"bucketId": null,
+				"fileId": null,
+				"name": null,
+				"permissions": null
+			},
+			"bodyTypes": {
+				"videoId": "string",
+				"bucketId": "string",
+				"fileId": "string",
+				"name": "string",
+				"permissions": "array?"
+			},
+			"variants": [
+				{
+					"name": "videosCreate",
+					"required": [
+						"bucketId",
+						"fileId",
+						"videoId"
+					]
+				}
+			]
+		},
+		"POST /videos/{videoId}/captions": {
+			"id": "videosCreateCaption",
+			"query": {},
+			"body": {
+				"bucketId": null,
+				"fileId": null,
+				"name": null,
+				"language": null,
+				"default": null
+			},
+			"bodyTypes": {
+				"bucketId": "string",
+				"fileId": "string",
+				"name": "string",
+				"language": "string",
+				"default": "boolean"
+			},
+			"variants": [
+				{
+					"name": "videosCreateCaption",
+					"required": [
+						"bucketId",
+						"fileId",
+						"language",
+						"name"
+					]
+				}
+			]
+		},
+		"POST /videos/{videoId}/renditions": {
+			"id": "videosCreateRendition",
+			"query": {},
+			"body": {
+				"profileId": null,
+				"output": [
+					"hls",
+					"dash",
+					"cmaf"
+				]
+			},
+			"bodyTypes": {
+				"profileId": "string",
+				"output": "string"
+			},
+			"variants": [
+				{
+					"name": "videosCreateRendition",
+					"required": [
+						"output",
+						"profileId"
+					]
+				}
+			]
+		},
 		"POST /waf/rules/bypass": {
 			"id": "wafCreateBypassRule",
 			"query": {},
@@ -18372,6 +20467,9 @@
 				"conditions": null,
 				"difficulty": null,
 				"ttl": null,
+				"password": null,
+				"attempts": null,
+				"attemptsInterval": null,
 				"schedule": null
 			},
 			"bodyTypes": {
@@ -18386,6 +20484,9 @@
 				"conditions": "array",
 				"difficulty": "integer",
 				"ttl": "integer",
+				"password": "string?",
+				"attempts": "integer?",
+				"attemptsInterval": "integer?",
 				"schedule": "object?"
 			},
 			"variants": [
@@ -18662,12 +20763,12 @@
 			"id": "accountUpdateRecoveryOTP",
 			"query": {},
 			"body": {
-				"userId": null,
+				"tokenId": null,
 				"secret": null,
 				"password": null
 			},
 			"bodyTypes": {
-				"userId": "string",
+				"tokenId": "string",
 				"secret": "string",
 				"password": "string"
 			},
@@ -18677,7 +20778,7 @@
 					"required": [
 						"password",
 						"secret",
-						"userId"
+						"tokenId"
 					]
 				}
 			]
@@ -18896,6 +20997,26 @@
 			"id": "avatarsUpdatePhoto",
 			"query": {},
 			"body": {
+				"file": null,
+				"userId": null
+			},
+			"bodyTypes": {
+				"file": "string",
+				"userId": "string"
+			},
+			"variants": [
+				{
+					"name": "avatarsUpdatePhoto",
+					"required": [
+						"file"
+					]
+				}
+			]
+		},
+		"PUT /avatars/teams/{teamId}/photo": {
+			"id": "avatarsUpdateTeamPhoto",
+			"query": {},
+			"body": {
 				"file": null
 			},
 			"bodyTypes": {
@@ -18903,7 +21024,7 @@
 			},
 			"variants": [
 				{
-					"name": "avatarsUpdatePhoto",
+					"name": "avatarsUpdateTeamPhoto",
 					"required": [
 						"file"
 					]
@@ -18946,8 +21067,8 @@
 			"bodyTypes": {
 				"name": "string",
 				"permissions": "array?",
-				"documentSecurity": "boolean",
-				"enabled": "boolean",
+				"documentSecurity": "boolean?",
+				"enabled": "boolean?",
 				"purge": "boolean",
 				"description": "string?"
 			},
@@ -19042,8 +21163,8 @@
 			"bodyTypes": {
 				"name": "string",
 				"permissions": "array",
-				"documentSecurity": "boolean",
-				"enabled": "boolean",
+				"documentSecurity": "boolean?",
+				"enabled": "boolean?",
 				"purge": "boolean",
 				"description": "string?"
 			},
@@ -19618,7 +21739,6 @@
 					"reviews.write",
 					"presences.read",
 					"presences.write",
-					"videos.play",
 					"videos.read",
 					"videos.write",
 					"dedicatedDatabases.execute",
@@ -19639,6 +21759,10 @@
 					"oauth2.read",
 					"oauth2.write",
 					"oauth2.introspect",
+					"ai.generations.read",
+					"ai.generations.write",
+					"sandboxes.read",
+					"sandboxes.write",
 					"analytics.read",
 					"analytics.write"
 				],
@@ -19749,34 +21873,6 @@
 						"provider",
 						"secretKey"
 					]
-				}
-			]
-		},
-		"PUT /monitors/usage/{monitorId}": {
-			"id": "monitorsUpdateUsageMonitor",
-			"query": {},
-			"body": {
-				"name": null,
-				"rules": null,
-				"window": null,
-				"cooldown": null,
-				"enabled": null,
-				"notify": null,
-				"severity": null
-			},
-			"bodyTypes": {
-				"name": "string?",
-				"rules": "array?",
-				"window": "integer?",
-				"cooldown": "integer?",
-				"enabled": "boolean?",
-				"notify": "array?",
-				"severity": "string?"
-			},
-			"variants": [
-				{
-					"name": "monitorsUpdateUsageMonitor",
-					"required": []
 				}
 			]
 		},
@@ -19967,7 +22063,6 @@
 					"reviews.write",
 					"presences.read",
 					"presences.write",
-					"videos.play",
 					"videos.read",
 					"videos.write",
 					"dedicatedDatabases.execute",
@@ -19988,6 +22083,10 @@
 					"oauth2.read",
 					"oauth2.write",
 					"oauth2.introspect",
+					"ai.generations.read",
+					"ai.generations.write",
+					"sandboxes.read",
+					"sandboxes.write",
 					"analytics.read",
 					"analytics.write"
 				],
@@ -20196,7 +22295,6 @@
 					"reviews.write",
 					"presences.read",
 					"presences.write",
-					"videos.play",
 					"videos.read",
 					"videos.write",
 					"dedicatedDatabases.execute",
@@ -20217,6 +22315,10 @@
 					"oauth2.read",
 					"oauth2.write",
 					"oauth2.introspect",
+					"ai.generations.read",
+					"ai.generations.write",
+					"sandboxes.read",
+					"sandboxes.write",
 					"analytics.read",
 					"analytics.write"
 				],
@@ -20735,7 +22837,6 @@
 					"reviews.write",
 					"presences.read",
 					"presences.write",
-					"videos.play",
 					"videos.read",
 					"videos.write",
 					"dedicatedDatabases.execute",
@@ -20756,6 +22857,10 @@
 					"oauth2.read",
 					"oauth2.write",
 					"oauth2.introspect",
+					"ai.generations.read",
+					"ai.generations.write",
+					"sandboxes.read",
+					"sandboxes.write",
 					"analytics.read",
 					"analytics.write"
 				],
@@ -20927,8 +23032,8 @@
 			"bodyTypes": {
 				"name": "string",
 				"permissions": "array?",
-				"rowSecurity": "boolean",
-				"enabled": "boolean",
+				"rowSecurity": "boolean?",
+				"enabled": "boolean?",
 				"purge": "boolean",
 				"description": "string?"
 			},
@@ -21031,6 +23136,42 @@
 				}
 			]
 		},
+		"PUT /teams/{teamId}/sso/providers/oidc/{providerId}": {
+			"id": "teamsUpdateOidcSsoProvider",
+			"query": {},
+			"body": {
+				"name": null,
+				"roles": null,
+				"clientId": null,
+				"clientSecret": null,
+				"wellKnownURL": null,
+				"authorizationURL": null,
+				"tokenURL": null,
+				"userInfoURL": null,
+				"enabled": null
+			},
+			"bodyTypes": {
+				"name": "string",
+				"roles": "array",
+				"clientId": "string",
+				"clientSecret": "string?",
+				"wellKnownURL": "string",
+				"authorizationURL": "string",
+				"tokenURL": "string",
+				"userInfoURL": "string",
+				"enabled": "boolean"
+			},
+			"variants": [
+				{
+					"name": "teamsUpdateOidcSsoProvider",
+					"required": [
+						"clientId",
+						"name",
+						"roles"
+					]
+				}
+			]
+		},
 		"PUT /users/{userId}/labels": {
 			"id": "usersUpdateLabels",
 			"query": {},
@@ -21108,7 +23249,7 @@
 				"name": "string",
 				"dimension": "integer",
 				"permissions": "array",
-				"documentSecurity": "boolean",
+				"documentSecurity": "boolean?",
 				"enabled": "boolean?",
 				"description": "string?"
 			},
