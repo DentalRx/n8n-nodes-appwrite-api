@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. Dates are displayed in UTC.
 
+#### [0.1.5](https://github.com/DentalRx/n8n-nodes-appwrite-api/compare/0.1.4...0.1.5)
+
+> 23 December 2026
+
+- Appwrite spec update: 2.7.2 → 2.8.1 [`#23`](https://github.com/DentalRx/n8n-nodes-appwrite-api/pull/23)
+- Account → Create Session and Complete Password Recovery (method Code) take a Token ID, which Appwrite 2.8 uses, or a User, for older versions. Saved workflows send the same request as before.
+- On Appwrite 2.8, magic URL and OAuth2 redirects carry `tokenId`: a workflow that reads `userId` from the redirect should read `tokenId` into Token ID instead.
+- Add 15 OAuth2 sign-in providers, the Bird email and SMS providers, password challenges in firewall rules, and Mutable Content for push messages.
+- Remove the connection pooler's CPU and memory overrides, which Appwrite 2.8 dropped.
+
 #### [0.1.4](https://github.com/DentalRx/n8n-nodes-appwrite-api/compare/0.1.3...0.1.4)
 
 > 22 December 2026
