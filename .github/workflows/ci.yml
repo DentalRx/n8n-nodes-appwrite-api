@@ -15,6 +15,8 @@ jobs:
   build:
     name: Node ${{ matrix.node-version }}
     runs-on: ubuntu-latest
+    # Three times the slowest run so far (5.6 minutes); the default is 6 hours.
+    timeout-minutes: 17
 
     strategy:
       fail-fast: false
@@ -31,8 +33,24 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: npm
 
+      # Node 22's npm (10) runs the dependencies' install scripts, and one of
+      # them compiles isolated-vm from source there (it has a ready-made binary
+      # only for Node 24 and later). That made this step take about 170 seconds
+      # on Node 22 and 70 on Node 24, whose npm (11) leaves install scripts out
+      # unless they are allowed. Lint, the build and the tests pass without
+      # them, so the Node 22 job leaves them out too. On Node 22, isolated-vm
+      # then has no binary: a test that needs it has to build it first. The
+      # audit only printed a count here.
       - name: Install dependencies
-        run: npm ci
+        run: |
+          if [ "$NODE_LINE" = 22 ]; then
+            npm ci --ignore-scripts
+          else
+            npm ci
+          fi
+        env:
+          NODE_LINE: ${{ matrix.node-version }}
+          NPM_CONFIG_AUDIT: 'false'
 
       - name: Run lint
         run: npm run lint
