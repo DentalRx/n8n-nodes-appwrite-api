@@ -15,6 +15,8 @@ jobs:
   build:
     name: Node ${{ matrix.node-version }}
     runs-on: ubuntu-latest
+    # Three times the slowest run so far (5.6 minutes); the default is 6 hours.
+    timeout-minutes: 17
 
     strategy:
       fail-fast: false
